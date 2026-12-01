@@ -1,5 +1,5 @@
-/* CustomLobbies.com - PWA Service Worker Engine v3 */
-const CACHE_NAME = 'customlobbies-v3';
+/* CustomLobbies.com - PWA Service Worker Engine v4 */
+const CACHE_NAME = 'customlobbies-v4';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -14,7 +14,6 @@ const ASSETS_TO_CACHE = [
   '/js/tournaments-store.js',
   '/js/firebase-google.js',
   '/js/party-engine.js',
-  '/js/program-client-suite.js',
   '/assets/logo.jpg'
 ];
 

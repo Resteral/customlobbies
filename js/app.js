@@ -466,78 +466,6 @@ class CustomLobbiesApp {
     alert(`🎉 UNLOCKED & EQUIPPED!\n\nYou unlocked "${itemName}" for ${cost} 🪙 CL-Points!\nEquipped to your Gamer Profile Passport.`);
   }
 
-  setupQueueButtons() {
-    const queueBtns = document.querySelectorAll('#btnJoinQueue');
-    const queueModal = document.getElementById('signUpQueueModal');
-    const btnCloseModal = document.getElementById('btnCloseQueueModal');
-    const btnCancelModal = document.getElementById('btnCancelQueueModal');
-    const btnConfirm = document.getElementById('btnConfirmEnterQueue');
-    const btnLeave = document.getElementById('btnLeaveQueue');
-    const queueCard = document.getElementById('queueStatusCard');
-    const queueTimer = document.getElementById('queueTimer');
-
-    queueBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (this.activeQueue) {
-          alert('⚠️ ALREADY IN MATCHMAKING QUEUE!\n\nYour queue is currently searching for a balanced match. Click "Leave Queue" to exit.');
-          return;
-        }
-        if (queueModal) queueModal.classList.add('active');
-      });
-    });
-
-    if (btnCloseModal) btnCloseModal.addEventListener('click', () => queueModal.classList.remove('active'));
-    if (btnCancelModal) btnCancelModal.addEventListener('click', () => queueModal.classList.remove('active'));
-
-    if (btnConfirm) {
-      btnConfirm.addEventListener('click', () => {
-        const game = document.getElementById('queueSelectGame')?.value || 'Counter-Strike 2';
-        const region = document.getElementById('queueSelectRegion')?.value || 'NA East';
-        const role = document.getElementById('queueSelectRole')?.value || 'Any Role';
-
-        this.activeQueue = true;
-        this.queueSeconds = 0;
-        this.queuedGame = game;
-        this.queuedRegion = region;
-
-        if (queueModal) queueModal.classList.remove('active');
-        if (queueCard) queueCard.style.display = 'block';
-
-        // Award +25 CL-Points queue bonus
-        this.clPoints += 25;
-        this.updatePointsWidget();
-
-        if (window.widgetBuilderEngine) {
-          window.widgetBuilderEngine.playSoundEffect('ggwp');
-        }
-
-        clearInterval(this.queueTimerInterval);
-        this.queueTimerInterval = setInterval(() => {
-          this.queueSeconds++;
-          const mins = String(Math.floor(this.queueSeconds / 60)).padStart(2, '0');
-          const secs = String(this.queueSeconds % 60).padStart(2, '0');
-          const foundPlayers = Math.min(10, 6 + Math.floor(this.queueSeconds / 1.5));
-
-          if (queueTimer) {
-            queueTimer.textContent = `🎯 Searching for ${game} [${region}] • Role: ${role} | Time: ${mins}:${secs} | Est: ~00:15 | Pool: ${foundPlayers}/10 Players`;
-          }
-
-          // Trigger Match Ready when 10 players found (~6s)
-          if (this.queueSeconds >= 6 && this.activeQueue) {
-            this.leaveQueue(true);
-            this.triggerMatchFoundModal(`${game} • 5v5 Premier Match [${region}]`);
-          }
-        }, 1000);
-
-        alert(`🚀 QUEUE SIGN-UP CONFIRMED!\n\nSearching for balanced 5v5 match in ${game} (${region}) as ${role}!\nEarned +25 🪙 CL-Points queue bonus!`);
-      });
-    }
-
-    if (btnLeave) {
-      btnLeave.addEventListener('click', () => this.leaveQueue());
-    }
-  }
-
   startQueueFromWidget(game = 'Counter-Strike 2', region = 'NA East', role = 'Any Role') {
     if (this.activeQueue) {
       alert('⚠️ ALREADY IN MATCHMAKING QUEUE!\n\nYour queue search is currently active.');
@@ -608,65 +536,6 @@ class CustomLobbiesApp {
     const passportTitle = document.getElementById('userPassportTitle');
     if (passportTitle) passportTitle.textContent = this.equippedTitle;
     this.saveState();
-  }
-
-  renderPoolFeed() {
-    const container = document.getElementById('livePoolFeedContainer');
-    if (!container) return;
-
-    const gameFilter = document.getElementById('playerPoolGameFilter')?.value || 'all';
-    const roleFilter = document.getElementById('playerPoolRoleFilter')?.value || 'all';
-
-    let filtered = this.poolFeed;
-    if (gameFilter !== 'all') {
-      filtered = filtered.filter(p => p.game === gameFilter);
-    }
-    if (roleFilter !== 'all') {
-      filtered = filtered.filter(p => p.role === roleFilter);
-    }
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 1.5rem;">No free-agent players match your filter. Click "Sign Up for Player Pool" to list yourself!</div>`;
-      return;
-    }
-
-    container.innerHTML = filtered.map(p => `
-      <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.9rem; display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-            <span class="lobby-game-tag" style="background: rgba(0, 242, 254, 0.15); color: var(--accent-cyan); font-size: 0.72rem;">${p.game}</span>
-            <span class="lobby-game-tag" style="background: rgba(0, 230, 118, 0.15); color: var(--accent-green); font-size: 0.72rem;">🟢 ${p.status || 'Available'}</span>
-          </div>
-
-          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #00f2fe, #ff007f); display: flex; align-items: center; justify-content: center; font-weight: 900; border: 1px solid var(--accent-gold);">👑</div>
-            <div>
-              <h4 style="font-size: 0.95rem; font-weight: 900; margin: 0; color: var(--text-main);">${p.name}</h4>
-              <div style="font-size: 0.75rem; color: var(--accent-gold); font-weight: 700;">${p.elo} MMR • ${p.karma || '100% Karma'}</div>
-            </div>
-          </div>
-
-          <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.8rem;">
-            Role: <strong style="color: var(--accent-cyan);">${p.role}</strong>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 0.3rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.5rem; flex-wrap: wrap;">
-          <button class="btn btn-primary btn-sm" style="flex: 1; font-size: 0.72rem; padding: 0.25rem 0.4rem;" onclick="window.app.recruitPoolPlayer(${p.id})">
-            ➕ Recruit
-          </button>
-          <button class="btn btn-success btn-sm" style="font-size: 0.72rem; padding: 0.25rem 0.4rem; background: rgba(0, 230, 118, 0.15); border-color: rgba(0, 230, 118, 0.4); color: var(--accent-green);" onclick="window.app.awardPlayerHonor('${p.name}', 'friendly')" title="Award Commendation">
-            ⭐
-          </button>
-          <button class="btn btn-danger btn-sm" style="font-size: 0.72rem; padding: 0.25rem 0.4rem;" onclick="window.app.flagPlayerMisconduct('${p.name}', 'toxic')" title="Flag Misconduct">
-            🚩
-          </button>
-          <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.25rem 0.4rem;" onclick="window.app.openPlayerPassportModal('${p.name}')">
-            🪪 Passport
-          </button>
-        </div>
-      </div>
-    `).join('');
   }
 
   openJoinPlayerPoolModal() {
@@ -5964,53 +5833,20 @@ class CustomLobbiesApp {
   }
 
   setupQueueButtons() {
-    const btnJoin = document.getElementById('btnJoinQueue');
     const btnLeave = document.getElementById('btnLeaveQueue');
     const statusCard = document.getElementById('queueStatusCard');
+    const queueModal = document.getElementById('signUpQueueModal');
+    const btnCloseModal = document.getElementById('btnCloseQueueModal');
+    const btnCancelModal = document.getElementById('btnCancelQueueModal');
 
-    if (btnJoin) {
-      btnJoin.addEventListener('click', () => {
-        this.activeQueue = true;
-        statusCard.style.display = 'block';
-        btnJoin.disabled = true;
-
-        this.poolFeed.unshift({
-          id: Date.now(),
-          name: 'You (Queued)',
-          elo: (this.user && this.user.elo) ? this.user.elo : 1500,
-          time: 'Just Now',
-          isCaptain: false,
-          votes: 1
-        });
-
-        this.renderPoolFeed();
-
-        this.queueSeconds = 0;
-        clearInterval(this.queueTimerInterval);
-        this.queueTimerInterval = setInterval(() => {
-          this.queueSeconds++;
-          const mins = String(Math.floor(this.queueSeconds / 60)).padStart(2, '0');
-          const secs = String(this.queueSeconds % 60).padStart(2, '0');
-          document.getElementById('queueTimer').textContent = `Time in queue: ${mins}:${secs} | Players in Pool: 9/10`;
-
-          if (this.queueSeconds >= 8) {
-            clearInterval(this.queueTimerInterval);
-            statusCard.style.display = 'none';
-            btnJoin.disabled = false;
-
-            const queueGame = this.selectedLeaderboardGame || 'Counter-Strike 2';
-            this.triggerLobbySnakeDraft(`Matchmaking Scrim (${queueGame})`, queueGame);
-          }
-        }, 1000);
-      });
-    }
+    if (btnCloseModal && queueModal) btnCloseModal.addEventListener('click', () => queueModal.classList.remove('active'));
+    if (btnCancelModal && queueModal) btnCancelModal.addEventListener('click', () => queueModal.classList.remove('active'));
 
     if (btnLeave) {
       btnLeave.addEventListener('click', () => {
         this.activeQueue = false;
         clearInterval(this.queueTimerInterval);
-        statusCard.style.display = 'none';
-        if (btnJoin) btnJoin.disabled = false;
+        if (statusCard) statusCard.style.display = 'none';
       });
     }
   }

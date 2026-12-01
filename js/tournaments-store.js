@@ -578,8 +578,6 @@ class TournamentsStoreEngine {
     };
     this.accountTrophies.unshift(newTrophy);
     this.saveState();
-
-    this.accountTrophies.unshift(newTrophy);
     this.renderTrophyCabinet();
     alert(`🎉 CONGRATULATIONS!\n\n"${teamName}" has been crowned the Champion of "${tourneyTitle}"!\n\nA digital Trophy [🏆 ${newTrophy.title}] has been awarded to your Account Showcase!`);
   }
@@ -627,80 +625,6 @@ class TournamentsStoreEngine {
   equipBanner(id) {
     this.equippedBanner = id;
     this.renderBanners();
-  }
-
-  renderTournaments() {
-    const container = document.getElementById('tournamentsListContainer');
-    if (!container) return;
-
-    container.innerHTML = this.tournaments.map(t => `
-      <div class="card" style="margin-bottom: 2rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="lobby-game-tag">${t.game}</span>
-              <span class="lobby-game-tag" style="background: rgba(0, 230, 118, 0.15); color: var(--accent-green);">${t.hostingPlan || 'Verified Paid Host'}</span>
-              <span class="lobby-game-tag" style="background: rgba(255, 215, 0, 0.15); color: var(--accent-gold);">👑 Highest ELO Seeded</span>
-            </div>
-            <h2 style="font-size: 1.4rem; font-weight: 900; margin-top: 0.4rem;">${t.title}</h2>
-          </div>
-          <div style="text-align: right;">
-            <span style="font-size: 1.3rem; font-weight: 900; color: var(--accent-gold);">${t.prizePool}</span>
-            <p style="font-size: 0.8rem; color: var(--accent-green); font-weight: 700;">${t.status}</p>
-          </div>
-        </div>
-
-        <h3 style="font-size: 1rem; font-weight: 800; color: var(--accent-cyan); margin-bottom: 1rem;">Interactive Tournament Bracket Tree (Click "Advance" to promote winners)</h3>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; background: rgba(0, 0, 0, 0.4); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-          <!-- Quarterfinals -->
-          <div>
-            <h4 style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.8rem;">Quarterfinals (Seeded)</h4>
-            ${t.bracket.qf.map((m, idx) => `
-              <div style="background: rgba(255,255,255,0.05); padding: 0.6rem; border-radius: 8px; margin-bottom: 0.6rem; border: 1px solid var(--border-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
-                  <span style="font-size: 0.82rem; font-weight: ${m.winner === m.team1 ? '800' : '500'}; color: ${m.winner === m.team1 ? 'var(--accent-green)' : 'inherit'};">${m.team1}</span>
-                  <button class="btn btn-secondary btn-sm" style="padding: 0.1rem 0.3rem; font-size: 0.65rem;" onclick="window.tournamentsStoreEngine.advanceBracketWinner(${t.id}, 'qf', ${idx}, '${m.team1}')">Advance</button>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-size: 0.82rem; font-weight: ${m.winner === m.team2 ? '800' : '500'}; color: ${m.winner === m.team2 ? 'var(--accent-green)' : 'inherit'};">${m.team2}</span>
-                  <button class="btn btn-secondary btn-sm" style="padding: 0.1rem 0.3rem; font-size: 0.65rem;" onclick="window.tournamentsStoreEngine.advanceBracketWinner(${t.id}, 'qf', ${idx}, '${m.team2}')">Advance</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Semifinals -->
-          <div>
-            <h4 style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 0.8rem;">Semifinals</h4>
-            ${t.bracket.sf.map((m, idx) => `
-              <div style="background: rgba(255,255,255,0.05); padding: 0.8rem; border-radius: 8px; margin-bottom: 1.2rem; border: 1px solid var(--border-glow);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                  <span style="font-size: 0.85rem; font-weight: ${m.winner === m.team1 ? '800' : '500'}; color: ${m.winner === m.team1 ? 'var(--accent-green)' : 'inherit'};">${m.team1}</span>
-                  <button class="btn btn-secondary btn-sm" style="padding: 0.1rem 0.3rem; font-size: 0.65rem;" onclick="window.tournamentsStoreEngine.advanceBracketWinner(${t.id}, 'sf', ${idx}, '${m.team1}')">Advance</button>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                  <span style="font-size: 0.85rem; font-weight: ${m.winner === m.team2 ? '800' : '500'}; color: ${m.winner === m.team2 ? 'var(--accent-green)' : 'inherit'};">${m.team2}</span>
-                  <button class="btn btn-secondary btn-sm" style="padding: 0.1rem 0.3rem; font-size: 0.65rem;" onclick="window.tournamentsStoreEngine.advanceBracketWinner(${t.id}, 'sf', ${idx}, '${m.team2}')">Advance</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Grand Finals -->
-          <div style="display: flex; flex-direction: column; justify-content: center;">
-            <h4 style="font-size: 0.8rem; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 0.8rem;">👑 Grand Finals</h4>
-            <div style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 242, 254, 0.15)); padding: 1.2rem; border-radius: 12px; border: 2px solid var(--accent-gold); text-align: center;">
-              <div style="font-size: 1.05rem; font-weight: 900; color: var(--accent-gold);">${t.bracket.finals.team1} vs ${t.bracket.finals.team2}</div>
-              <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0.5rem 0 1rem 0;">Winner receives ${t.prizePool} + Trophy</p>
-              <div style="display: flex; gap: 0.5rem; justify-content: center;">
-                <button class="btn btn-primary btn-sm" onclick="window.tournamentsStoreEngine.advanceBracketWinner(${t.id}, 'finals', 0, '${t.bracket.finals.team1}')">👑 Award Trophy to ${t.bracket.finals.team1}</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `).join('');
   }
 }
 
