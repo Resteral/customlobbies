@@ -16,8 +16,8 @@ class StreamStudioEngine {
     this.farmedClips = [
       {
         id: 501,
-        title: '🔥 CS2 1v4 Mirage Site A Retake Ace',
-        game: 'Counter-Strike 2',
+        title: '🔥 WARDOGS 1v4 Mirage Site A Retake Ace',
+        game: 'WARDOGS',
         trigger: '🎯 1v4 Clutch Trigger',
         duration: '0:18',
         date: '10m ago',
@@ -28,8 +28,8 @@ class StreamStudioEngine {
       },
       {
         id: 502,
-        title: '⚡ Valorant Ascent A-Site Phantom Ace',
-        game: 'Valorant',
+        title: '⚡ Zealot Hockey Ascent A-Site Phantom Ace',
+        game: 'Zealot Hockey',
         trigger: '⚡ 5K Ace Trigger',
         duration: '0:22',
         date: '35m ago',
@@ -40,8 +40,8 @@ class StreamStudioEngine {
       },
       {
         id: 503,
-        title: '🎯 CS2 Mirage A-Site 1v4 Clutch Run',
-        game: 'Counter-Strike 2',
+        title: '🎯 WARDOGS Mirage A-Site 1v4 Clutch Run',
+        game: 'WARDOGS',
         trigger: '🐰 PB Speedrun Trigger',
         duration: '0:15',
         date: '1h ago',
@@ -52,8 +52,8 @@ class StreamStudioEngine {
       },
       {
         id: 504,
-        title: '⚡ Empulse Facility 5K Electro-Pulse Wipe',
-        game: 'Empulse',
+        title: '⚡ Rob Run Facility 5K Electro-Pulse Wipe',
+        game: 'Rob Run',
         trigger: '⚡ 5K Electro-Pulse Wipe',
         duration: '0:19',
         date: '2h ago',
@@ -65,7 +65,7 @@ class StreamStudioEngine {
       {
         id: 505,
         title: '🎯 Neon Skyline Apex Striker Railgun Headshot Ace',
-        game: 'Empulse',
+        game: 'Rob Run',
         trigger: '🎯 1v3 Overcharge Clutch',
         duration: '0:16',
         date: '3h ago',
@@ -80,8 +80,8 @@ class StreamStudioEngine {
       {
         id: 901,
         author: 'RadiantReaper',
-        game: 'Counter-Strike 2',
-        title: '🔴 CS2 $1,000 Major Scrim Finals Watch Party!',
+        game: 'WARDOGS',
+        title: '🔴 WARDOGS $1,000 Major Scrim Finals Watch Party!',
         description: 'Watch party active on CustomLobbies WebRTC Ingest Node! Drop in chat for live viewer 500 CL-Points giveaway!',
         giveaway: 500,
         claimed: false,
@@ -91,9 +91,9 @@ class StreamStudioEngine {
       },
       {
         id: 902,
-        author: 'Empulse_Overlord',
-        game: 'Empulse',
-        title: '⚡ Empulse 5v5 Cyber Arena League Week 1 Grand Finals!',
+        author: 'Rob Run_Overlord',
+        game: 'Rob Run',
+        title: '⚡ Rob Run 5v5 Cyber Arena League Week 1 Grand Finals!',
         description: 'Live broadcast & custom lobby subscriber matches! Join our voice room to play with the pros!',
         giveaway: 250,
         claimed: false,
@@ -104,8 +104,8 @@ class StreamStudioEngine {
       {
         id: 903,
         author: 'Valkyrie_CS',
-        game: 'Valorant',
-        title: '🎯 Valorant Radiant Rank Up Stream & 1v1 Arena Duels',
+        game: 'Zealot Hockey',
+        title: '🎯 Zealot Hockey Radiant Rank Up Stream & 1v1 Arena Duels',
         description: 'Streaming 1080p 60FPS on CustomLobbies RTMP Ingest! Challenging viewers to 1v1 aim map duels!',
         giveaway: 100,
         claimed: true,
@@ -174,7 +174,7 @@ class StreamStudioEngine {
     const newClip = {
       id: Date.now(),
       title: `⚡ Auto-Farmed Clip (${new Date().toLocaleTimeString()})`,
-      game: window.app ? window.app.currentDraftGame : 'Counter-Strike 2',
+      game: window.app ? window.app.currentDraftGame : 'WARDOGS',
       trigger: triggerName,
       duration: '0:20',
       date: 'Just Now',
@@ -261,7 +261,7 @@ class StreamStudioEngine {
   publishAnnouncement() {
     const channel = document.getElementById('announcementChannelName')?.value.trim() || 'You (Verified Streamer)';
     const title = document.getElementById('announcementTitle')?.value.trim() || '🔴 Live Stream Broadcast & Watch Party!';
-    const game = document.getElementById('announcementGame')?.value || 'Counter-Strike 2';
+    const game = document.getElementById('announcementGame')?.value || 'WARDOGS';
     const giveaway = parseInt(document.getElementById('announcementGiveaway')?.value || 100);
     const desc = document.getElementById('announcementDescription')?.value.trim() || 'Tune into our live broadcast on CustomLobbies WebRTC Stream Node!';
 

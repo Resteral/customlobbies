@@ -71,7 +71,7 @@
             <span>⚙️</span> Server Admin Dashboard
           </button>
           <button class="nav-btn dropdown-item" data-tab="servers-view">
-            <span>🖥️</span> Sponsored Servers (FiveM)
+            <span>🖥️</span> Sponsored Servers
           </button>
           <button class="nav-btn dropdown-item" data-tab="store-view">
             <span>🛍️</span> Banner Store
@@ -181,7 +181,7 @@
       <span style="color: var(--text-muted);">🛡️ <strong style="color: var(--accent-green);">Guardian AC: 100% Secure</strong></span>
       <span style="color: var(--text-muted);">🪙 <strong style="color: var(--accent-gold);">$45,000 Prize Pool</strong></span>
       <span style="color: var(--text-muted);">⚡ <strong style="color: var(--accent-purple);">0.2s WebRTC Latency</strong></span>
-      <span style="color: var(--text-muted);">🎮 <strong style="color: var(--accent-cyan);">28 Supported Games</strong></span>
+      <span style="color: var(--text-muted);">🎮 <strong style="color: var(--accent-cyan);">3 Supported Games</strong></span>
     </div>
     <div style="color: var(--text-dim); font-size: 0.72rem;">CustomLobbies.com v2.5</div>
   </div>
@@ -256,7 +256,7 @@
           </div>
           <p style="color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; margin-bottom: 1rem;">
             When the lobby is full, a 15-second <strong>Ready Check</strong> appears. Once all players accept, the Captains perform a map veto.<br><br>
-            After the veto, the system generates a private match server. CustomLobbies automatically copies the <strong>Direct Connect code</strong> to your clipboard and will prompt your game (like CS2) to launch directly into the server via Steam. No manual IP typing required—just click accept, and you're in!
+            After the veto, the system generates a private match server. CustomLobbies automatically copies the <strong>Direct Connect code</strong> to your clipboard and will prompt your game (like WARDOGS, Rob Run, or Zealot Hockey) to launch directly into the server via Steam. No manual IP typing required—just click accept, and you're in!
           </p>
           <button class="btn btn-secondary btn-sm" onclick="window.app.triggerReadyCheckModal()" style="width: 100%;">Simulate Match Start</button>
         </div>
@@ -284,16 +284,8 @@
             <select id="quickJoinGameSelect" class="input-field" style="padding: 0.5rem 0.8rem; font-size: 0.88rem; min-width: 230px; font-weight: 800; border-color: var(--accent-cyan); background: rgba(14, 18, 28, 0.95); color: #fff;">
               <option value="random" selected>🎲 Random Game (Surprise Me / Any)</option>
               <option value="WARDOGS">🐕 WARDOGS Ranked (Need 99 to Start)</option>
-              <option value="Counter-Strike 2">🎮 Counter-Strike 2 (128-Tick)</option>
-              <option value="Valorant">🎯 Valorant</option>
-              <option value="Marvel Rivals">💥 Marvel Rivals</option>
-              <option value="Empulse">⚡ Empulse</option>
-              <option value="REMATCH">🔥 REMATCH</option>
-              <option value="Slapshot: Rebound">🏒 Slapshot: Rebound</option>
-              <option value="Rocket League">🚗 Rocket League</option>
-              <option value="Deadlock">💀 Deadlock</option>
-              <option value="The Finals">🏆 The Finals</option>
-              <option value="Arkheron">⚔️ Arkheron</option>
+              <option value="Rob Run">🏃 Rob Run</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey</option>
             </select>
           </div>
 
@@ -329,19 +321,8 @@
             </button>
             <div class="dropdown-menu">
               <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('WARDOGS')">🐕 WARDOGS Draft (33v33v33 Tri-Faction)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Counter-Strike 2')">🎮 Counter-Strike 2 Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Valorant')">🎯 Valorant Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Marvel Rivals')">⚡ Marvel Rivals Draft (6v6)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Empulse')">⚡ Empulse Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('REMATCH')">🔥 REMATCH Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Slapshot: Rebound')">🏒 Slapshot: Rebound Draft (3v3)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Rocket League')">🚗 Rocket League Draft (3v3)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Deadlock')">🔮 Deadlock Draft (6v6)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('The Finals')">💥 The Finals Draft (3v3)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Arkheron')">⚔️ Arkheron Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Rainbow Six Siege')">🛡️ Rainbow Six Siege Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Dota 2')">🧙 Dota 2 Draft (5v5)</button>
-              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Overwatch 2')">🦸 Overwatch 2 Draft (5v5)</button>
+              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Rob Run')">🏃 Rob Run Draft</button>
+              <button class="dropdown-item" onclick="window.app.triggerAutoDraftModal('Zealot Hockey')">🏒 Zealot Hockey Draft (3v3)</button>
             </div>
           </div>
 
@@ -354,7 +335,7 @@
               <button class="dropdown-item" onclick="window.app.openPostGameHonorModal()">⭐ Award Honor & Flags</button>
               <button class="dropdown-item" onclick="window.app.openAntiCheatModal()">🛡️ Guardian Anti-Cheat</button>
               <button class="dropdown-item" onclick="window.app.openTeamLineupModal()">📋 Team Lineup Manager</button>
-              <button class="dropdown-item" onclick="window.app.openMapVetoModal('Counter-Strike 2')">🗺️ Map Veto Room</button>
+              <button class="dropdown-item" onclick="window.app.openMapVetoModal('WARDOGS')">🗺️ Map Veto Room</button>
               <button class="dropdown-item" onclick="window.app.openChromeExtensionModal()">🧩 Chrome Extension Overlay</button>
             </div>
           </div>
@@ -504,15 +485,10 @@
           <div style="display: flex; align-items: center; gap: 0.5rem;">
             <span style="font-size: 0.8rem; font-weight: 800; color: var(--accent-gold);">🎮 Filter Game:</span>
             <select class="input-field" style="width: 170px; font-size: 0.8rem; padding: 0.3rem 0.6rem;" id="playerPoolGameFilter" onchange="window.app.renderPoolFeed()">
-              <option value="all">🎮 All Games</option>
-              <option value="WARDOGS">WARDOGS</option>
-              <option value="Counter-Strike 2">Counter-Strike 2</option>
-              <option value="Empulse">Empulse</option>
-              <option value="REMATCH">REMATCH</option>
-              <option value="Arkheron">Arkheron</option>
-              <option value="Valorant">Valorant</option>
-              <option value="Marvel Rivals">Marvel Rivals</option>
-              <option value="Slapshot: Rebound">Slapshot: Rebound</option>
+              <option value="all" selected>🎮 All Games</option>
+              <option value="WARDOGS">🐕 WARDOGS</option>
+              <option value="Rob Run">🏃 Rob Run</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey</option>
             </select>
           </div>
 
@@ -571,17 +547,10 @@
           </div>
 
           <select class="input-field" id="lobbyGameDropdownFilter" style="font-size: 0.8rem; padding: 0.35rem 0.6rem; min-width: 160px; font-weight: 800;" onchange="window.app.setGameFilter(this.value)">
-            <option value="all">🎮 All Games</option>
+            <option value="all" selected>🎮 All Games</option>
             <option value="WARDOGS">🐕 WARDOGS</option>
-            <option value="Counter-Strike 2">🎮 Counter-Strike 2</option>
-            <option value="Valorant">🎯 Valorant</option>
-            <option value="Marvel Rivals">💥 Marvel Rivals</option>
-            <option value="Empulse">⚡ Empulse</option>
-            <option value="REMATCH">🔥 REMATCH</option>
-            <option value="Slapshot: Rebound">🏒 Slapshot: Rebound</option>
-            <option value="Rocket League">🚗 Rocket League</option>
-            <option value="Deadlock">💀 Deadlock</option>
-            <option value="The Finals">🏆 The Finals</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
       </div>
@@ -616,13 +585,10 @@
               <div>
                 <label class="input-label">Select Game</label>
                 <select class="input-field" id="lfgGameFilter">
-                  <option value="cs2">Counter-Strike 2</option>
-                  <option value="valorant">Valorant</option>
-                  <option value="wardogs">WARDOGS</option>
-                  <option value="marvelrivals">Marvel Rivals</option>
-                  <option value="rocketleague">Rocket League</option>
-                  <option value="deadlock">Deadlock</option>
-                  <option value="all">All Games</option>
+                  <option value="all" selected>🎮 All Games</option>
+                  <option value="wardogs">🐕 WARDOGS</option>
+                  <option value="robrun">🏃 Rob Run</option>
+                  <option value="zealothockey">🏒 Zealot Hockey</option>
                 </select>
               </div>
 
@@ -831,12 +797,12 @@
             </h3>
 
             <div style="display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;" onclick="window.app.filterGamersWallByTag('#CS2Premier')" title="Click to filter feed">
-                <span style="font-weight: 800; color: var(--accent-cyan);">#CS2Premier</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;" onclick="window.app.filterGamersWallByTag('#RobRun')" title="Click to filter feed">
+                <span style="font-weight: 800; color: var(--accent-cyan);">#RobRun</span>
                 <span style="font-size: 0.75rem; color: var(--accent-cyan);">Filter Feed</span>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;" onclick="window.app.filterGamersWallByTag('#ValorantScrims')" title="Click to filter feed">
-                <span style="font-weight: 800; color: var(--accent-gold);">#ValorantScrims</span>
+              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;" onclick="window.app.filterGamersWallByTag('#ZealotHockey')" title="Click to filter feed">
+                <span style="font-weight: 800; color: var(--accent-gold);">#ZealotHockey</span>
                 <span style="font-size: 0.75rem; color: var(--accent-gold);">Filter Feed</span>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 0.5rem 0.8rem; border-radius: 6px; cursor: pointer;" onclick="window.app.filterGamersWallByTag('#WARDOGS')" title="Click to filter feed">
@@ -862,12 +828,12 @@
       </div>
     </section>
 
-    <!-- 1.5 SPONSORED GAME SERVERS HUB (FiveM & Dedicated Servers) -->
+    <!-- 1.5 SPONSORED GAME SERVERS HUB (Dedicated Servers) -->
     <section id="servers-view" class="view-section">
       <div class="lobby-header-banner">
         <div>
           <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem;">Sponsored Dedicated Server Hosting Hub</h1>
-          <p style="color: var(--text-muted); font-size: 0.95rem;">Promote your custom FiveM GTA RP, CS2 128-tick, Rainbow Six Siege, Arkheron, or Empulse servers with 1-click connect buttons.</p>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Promote your custom WARDOGS, Rob Run, or Zealot Hockey servers with 1-click connect buttons.</p>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
           <button class="btn btn-primary" onclick="window.app.openApplyServerModal()" style="box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); font-weight: 800;">
@@ -877,7 +843,7 @@
       </div>
 
       <h2 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-        <span>🖥️</span> Featured Sponsored Servers & FiveM GTA RP Nodes
+        <span>🖥️</span> Featured Sponsored Servers & Dedicated Nodes
       </h2>
 
       <div class="grid-3" id="sponsoredServersGrid">
@@ -891,20 +857,9 @@
         <!-- 1. Left Vertical Server Rail Bar -->
         <div class="discord-server-rail" id="discordServerRailContainer">
           <div class="server-icon active" data-guild="all" title="CustomLobbies Hub (All Games)"><span>🎮</span></div>
-          <div class="server-icon" data-guild="cs2" title="Counter-Strike 2"><span>🎯</span></div>
-          <div class="server-icon" data-guild="valorant" title="Valorant"><span>⚡</span></div>
           <div class="server-icon" data-guild="wardogs" title="WARDOGS (33v33v33)"><span>🐕</span></div>
-          <div class="server-icon" data-guild="marvel-rivals" title="Marvel Rivals"><span>💥</span></div>
-          <div class="server-icon" data-guild="rocket-league" title="Rocket League"><span>🏎️</span></div>
-          <div class="server-icon" data-guild="deadlock" title="Deadlock"><span>🔮</span></div>
-          <div class="server-icon" data-guild="the-finals" title="The Finals"><span>🏆</span></div>
-          <div class="server-icon" data-guild="slapshot" title="Slapshot: Rebound"><span>🏒</span></div>
-          <div class="server-icon" data-guild="empulse" title="Empulse"><span>🚀</span></div>
-          <div class="server-icon" data-guild="rematch" title="REMATCH"><span>⚽</span></div>
-          <div class="server-icon" data-guild="r6-siege" title="Rainbow Six Siege"><span>🛡️</span></div>
-          <div class="server-icon" data-guild="dota2" title="Dota 2"><span>⚔️</span></div>
-          <div class="server-icon" data-guild="overwatch2" title="Overwatch 2"><span>🤖</span></div>
-          <div class="server-icon" data-guild="arkheron" title="Arkheron"><span>🏰</span></div>
+          <div class="server-icon" data-guild="rob-run" title="Rob Run"><span>🏃</span></div>
+          <div class="server-icon" data-guild="zealot-hockey" title="Zealot Hockey"><span>🏒</span></div>
           <div class="server-rail-divider"></div>
           <div class="server-icon" title="Purchase Team Chat Server (500 CL-Points)" onclick="window.app.purchaseTeamServer()" style="background: rgba(0, 242, 254, 0.1); border: 1px dashed var(--accent-cyan); color: var(--accent-cyan);" id="serverPurchaseBtnContainer">
             <span>➕</span>
@@ -963,19 +918,8 @@
             </div>
             <div id="textChannelsGames">
               <div class="channel-item" data-channel="wardogs" title="WARDOGS 33v33v33 Tri-Faction Conquest & Matchmaking (99 Players)"><div class="channel-item-left"><span>🐕</span> # wardogs</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('wardogs')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="cs2-scrims" title="Counter-Strike 2 5v5 Premier Scrims & Pools"><div class="channel-item-left"><span>🎯</span> # cs2-scrims</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('cs2-scrims')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="valorant" title="Valorant 5v5 Radiant Scrims & LFG"><div class="channel-item-left"><span>⚡</span> # valorant</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('valorant')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="marvel-rivals" title="Marvel Rivals 6v6 Competitive Pools"><div class="channel-item-left"><span>💥</span> # marvel-rivals</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('marvel-rivals')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="rocket-league" title="Rocket League 3v3 Aerial Scrims"><div class="channel-item-left"><span>🏎️</span> # rocket-league</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('rocket-league')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="deadlock" title="Deadlock 6v6 Hero Shooter & Scrims"><div class="channel-item-left"><span>🔮</span> # deadlock</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('deadlock')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="the-finals" title="The Finals 3v3 Cashout Arena"><div class="channel-item-left"><span>🏆</span> # the-finals</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('the-finals')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="slapshot" title="Slapshot: Rebound 3v3 Ranked Pucks"><div class="channel-item-left"><span>🏒</span> # slapshot</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('slapshot')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="empulse" title="Empulse 5v5 Tactical Fast-Paced"><div class="channel-item-left"><span>🚀</span> # empulse</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('empulse')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="rematch" title="REMATCH 5v5 Arcade Ball & Scrims"><div class="channel-item-left"><span>⚽</span> # rematch</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('rematch')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="r6-siege" title="Rainbow Six Siege 5v5 Tactical Defusal"><div class="channel-item-left"><span>🛡️</span> # r6-siege</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('r6-siege')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="dota2" title="Dota 2 5v5 Ranked Captains Scrims"><div class="channel-item-left"><span>⚔️</span> # dota2</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('dota2')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="overwatch2" title="Overwatch 2 5v5 Role Queue Scrims"><div class="channel-item-left"><span>🤖</span> # overwatch2</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('overwatch2')" title="Delete Channel">🗑️</button></div>
-              <div class="channel-item" data-channel="arkheron" title="Arkheron 5v5 Dark Fantasy Arena"><div class="channel-item-left"><span>🏰</span> # arkheron</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('arkheron')" title="Delete Channel">🗑️</button></div>
+              <div class="channel-item" data-channel="rob-run" title="Rob Run Custom Lobbies & Tournaments"><div class="channel-item-left"><span>🏃</span> # rob-run</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('rob-run')" title="Delete Channel">🗑️</button></div>
+              <div class="channel-item" data-channel="zealot-hockey" title="Zealot Hockey 3v3 Ranked Scrims & Lobbies"><div class="channel-item-left"><span>🏒</span> # zealot-hockey</div><button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('zealot-hockey')" title="Delete Channel">🗑️</button></div>
             </div>
 
             <!-- Category: LIVE CUSTOM LOBBIES (Direct Connection to Active Lobbies) -->
@@ -1049,24 +993,14 @@
                 <div class="channel-item-left"><span>🔊🐕</span> WARDOGS 33v33v33 Comms</div>
                 <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('wardogs-33v33v33', 'voice')" title="Delete Voice Channel">🗑️</button>
               </div>
-              <div class="channel-item" data-voice="cs2-premier" style="margin-top: 0.35rem;" title="CS2 Premier 5v5 Scrim Comms">
-                <div class="channel-item-left"><span>🔊🎯</span> CS2 Premier 5v5</div>
-                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('cs2-premier', 'voice')" title="Delete Voice Channel">🗑️</button>
+              <div class="channel-item" data-voice="rob-run" style="margin-top: 0.35rem;" title="Rob Run Squad Comms">
+                <div class="channel-item-left"><span>🔊🏃</span> Rob Run Comms</div>
+                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('rob-run', 'voice')" title="Delete Voice Channel">🗑️</button>
               </div>
-              <div class="channel-item" data-voice="valorant-ranked" style="margin-top: 0.35rem;" title="Valorant Ranked Squad Comms">
-                <div class="channel-item-left"><span>🔊⚡</span> Valorant Comms</div>
-                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('valorant-ranked', 'voice')" title="Delete Voice Channel">🗑️</button>
+              <div class="channel-item" data-voice="zealot-hockey" style="margin-top: 0.35rem;" title="Zealot Hockey 3v3 Comms">
+                <div class="channel-item-left"><span>🔊🏒</span> Zealot Hockey Comms</div>
+                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('zealot-hockey', 'voice')" title="Delete Voice Channel">🗑️</button>
               </div>
-              <div class="channel-item" data-voice="marvel-rivals" style="margin-top: 0.35rem;" title="Marvel Rivals 6v6 Comms">
-                <div class="channel-item-left"><span>🔊💥</span> Marvel Rivals Comms</div>
-                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('marvel-rivals', 'voice')" title="Delete Voice Channel">🗑️</button>
-              </div>
-              <div class="channel-item" data-voice="rocket-league" style="margin-top: 0.35rem;" title="Rocket League 3v3 Comms">
-                <div class="channel-item-left"><span>🔊🏎️</span> Rocket League 3v3</div>
-                <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('rocket-league', 'voice')" title="Delete Voice Channel">🗑️</button>
-              </div>
-              <div class="channel-item" data-voice="the-finals" style="margin-top: 0.35rem;" title="The Finals 3v3 Comms">
-                <div class="channel-item-left"><span>🔊🏆</span> The Finals Squad</div>
                 <button class="channel-delete-btn" onclick="event.stopPropagation(); window.chatVoiceManager.confirmDeleteChannel('the-finals', 'voice')" title="Delete Voice Channel">🗑️</button>
               </div>
               <div class="channel-item" data-voice="mimis" style="margin-top: 0.35rem;" title="Mimis / Chill Lounge">
@@ -1100,7 +1034,7 @@
               </div>
               <div style="min-width: 0; flex: 1;">
                 <div style="font-weight: 800; font-size: 0.88rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="discordUserCardName">BDroplE</div>
-                <div style="font-size: 0.72rem; color: var(--accent-cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="discordUserCardStatus">Playing Counter-Strike 2</div>
+                <div style="font-size: 0.72rem; color: var(--accent-cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="discordUserCardStatus">Playing WARDOGS</div>
               </div>
             </div>
             <div style="display: flex; gap: 0.2rem; align-items: center;">
@@ -1199,7 +1133,7 @@
               <span id="channelGameIcon" style="font-size: 1.4rem;">🎮</span>
               <div>
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span id="channelGameTitle" style="font-weight: 800; font-size: 0.95rem; color: #fff;">Counter-Strike 2</span>
+                  <span id="channelGameTitle" style="font-weight: 800; font-size: 0.95rem; color: #fff;">WARDOGS</span>
                   <span class="lobby-game-tag" id="channelGameBadge" style="background: rgba(0, 242, 254, 0.15); color: var(--accent-cyan); font-size: 0.68rem;">Dedicated Game Hub</span>
                 </div>
                 <div id="channelGameDetail" style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.1rem;">5v5 Competitive Matchmaking Hub & Scrimmage Chat</div>
@@ -1268,9 +1202,9 @@
               <span id="channelCustomLobbyIcon" style="font-size: 1.8rem;">🎮</span>
               <div>
                 <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                  <span id="channelCustomLobbyTitle" style="font-weight: 900; font-size: 1.05rem; color: #fff;">CS2 128-Tick Premier Scrim #104</span>
+                  <span id="channelCustomLobbyTitle" style="font-weight: 900; font-size: 1.05rem; color: #fff;">WARDOGS Ranked Scrim #104</span>
                   <span class="lobby-game-tag" id="channelCustomLobbyStatusTag" style="background: rgba(0, 230, 118, 0.2); color: var(--accent-green); border: 1px solid var(--accent-green); font-weight: 800; font-size: 0.7rem;">🔥 RECRUITING</span>
-                  <span class="lobby-game-tag" id="channelCustomLobbyGameTag" style="background: rgba(0, 242, 254, 0.2); color: var(--accent-cyan); font-weight: 800; font-size: 0.7rem;">Counter-Strike 2</span>
+                  <span class="lobby-game-tag" id="channelCustomLobbyGameTag" style="background: rgba(0, 242, 254, 0.2); color: var(--accent-cyan); font-weight: 800; font-size: 0.7rem;">WARDOGS</span>
                   <span class="lobby-game-tag" id="channelCustomLobbyPlayersTag" style="background: rgba(255, 215, 0, 0.2); color: var(--accent-gold); font-weight: 800; font-size: 0.7rem;">8/10 Players</span>
                 </div>
                 <div id="channelCustomLobbyDetail" style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.2rem;">
@@ -1305,7 +1239,7 @@
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                   <span id="channelPrivateLobbyTitle" style="font-weight: 800; font-size: 0.95rem; color: #fff;">Private Scrim Lobby</span>
                   <span class="lobby-game-tag" id="channelPrivateLobbyCodeTag" style="background: rgba(0, 242, 254, 0.2); color: var(--accent-cyan); font-size: 0.72rem; border: 1px solid var(--accent-cyan); font-family: monospace; font-weight: 800; letter-spacing: 0.5px;">CODE: CL-7701</span>
-                  <span class="lobby-game-tag" id="channelPrivateLobbyGameTag" style="background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); font-size: 0.68rem; border: 1px solid var(--accent-purple);">Counter-Strike 2</span>
+                  <span class="lobby-game-tag" id="channelPrivateLobbyGameTag" style="background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); font-size: 0.68rem; border: 1px solid var(--accent-purple);">WARDOGS</span>
                 </div>
                 <div id="channelPrivateLobbyDetail" style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.1rem;">
                   Map: Mirage • Server: 192.168.1.85:27015 • Host: You • Capacity: 8/10 Players
@@ -1448,7 +1382,7 @@
 
           <div class="card" style="display: flex; align-items: center; justify-content: space-between;">
             <div>
-              <h4 style="font-size: 1.1rem; font-weight: 800;" id="streamTitleDisplay">CustomLobbies Stream - Valorant Diamond Ranked</h4>
+              <h4 style="font-size: 1.1rem; font-weight: 800;" id="streamTitleDisplay">CustomLobbies Stream - WARDOGS Ranked</h4>
               <p style="font-size: 0.85rem; color: var(--text-muted);" id="streamStatsDisplay">Bitrate: 0 kbps | FPS: 0 | Viewers: 0</p>
             </div>
             <div style="display: flex; gap: 0.5rem;">
@@ -1793,17 +1727,9 @@
               <label class="input-label">Select Game Title</label>
               <select class="input-field" id="mmGameSelect" onchange="window.app.onMatchmakingGameChange(this.value)">
                 <option value="random">🎲 Random Game (Surprise Me / Any)</option>
-                <option value="WARDOGS">🐕 WARDOGS Ranked (99 Players to Start)</option>
-                <option value="Counter-Strike 2" selected>Counter-Strike 2</option>
-                <option value="Valorant">Valorant</option>
-                <option value="Empulse">Empulse</option>
-                <option value="REMATCH">REMATCH</option>
-                <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-                <option value="Arkheron">Arkheron</option>
-                <option value="Marvel Rivals">Marvel Rivals</option>
-                <option value="Deadlock">Deadlock</option>
-                <option value="The Finals">The Finals</option>
-                <option value="Rocket League">Rocket League</option>
+                <option value="WARDOGS" selected>🐕 WARDOGS Ranked (Need 99 to Start)</option>
+                <option value="Rob Run">🏃 Rob Run</option>
+                <option value="Zealot Hockey">🏒 Zealot Hockey</option>
               </select>
             </div>
             <div>
@@ -1880,7 +1806,7 @@
             <span style="font-size: 2.2rem;">🏆</span>
             <div>
               <h1 style="font-size: 1.8rem; font-weight: 900; color: #fff; margin: 0;">Official Competitive Esports Leagues & Seasons</h1>
-              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">Season 4: Cyberpunk Showdown • Round Robin & Swiss League Format across 28 Games</p>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.2rem;">Season 4: Cyberpunk Showdown • Round Robin & Swiss League Format across Rob Run, Zealot Hockey & WARDOGS</p>
             </div>
           </div>
         </div>
@@ -1901,18 +1827,9 @@
           <div style="display: flex; align-items: center; gap: 0.8rem;">
             <label style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Select Game League:</label>
             <select class="input-field" id="leagueGameSelect" style="margin-bottom: 0; min-width: 220px;" onchange="window.app.renderLeaguesView()">
-              <option value="WARDOGS">WARDOGS</option>
-              <option value="Counter-Strike 2" selected>Counter-Strike 2 ($5,000)</option>
-              <option value="Valorant">Valorant ($4,000)</option>
-              <option value="Empulse">Empulse ($3,500)</option>
-              <option value="REMATCH">REMATCH ($3,000)</option>
-              <option value="Arkheron">Arkheron ($2,500)</option>
-              <option value="Marvel Rivals">Marvel Rivals ($2,000)</option>
-              <option value="Deadlock">Deadlock ($2,000)</option>
-              <option value="The Finals">The Finals ($3,000)</option>
-              <option value="Rocket League">Rocket League ($2,000)</option>
-              <option value="Rainbow Six Siege">Rainbow Six Siege ($3,000)</option>
-              <option value="Slapshot: Rebound">Slapshot: Rebound ($2,500)</option>
+              <option value="WARDOGS" selected>🐕 WARDOGS ($5,000)</option>
+              <option value="Rob Run">🏃 Rob Run ($3,500)</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey ($3,000)</option>
             </select>
           </div>
           <div style="display: flex; gap: 0.5rem;" id="leagueDivisionTabs">
@@ -2039,7 +1956,7 @@
             <h2 style="font-size: 1.5rem; font-weight: 900; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
               <span>👑</span> Per-Game Global Leaderboards & Ranks
             </h2>
-            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;">Live player rankings across Counter-Strike 2, Valorant, Slapshot: Rebound, Rocket League, Dota 2, and R6 Siege.</p>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;">Live player rankings across WARDOGS, Rob Run, and Zealot Hockey.</p>
           </div>
 
           <div style="display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;">
@@ -2057,19 +1974,10 @@
 
             <!-- Game Select Filter -->
             <select class="input-field" style="width: 190px; font-size: 0.85rem;" id="leaderboardGameFilter">
-              <option value="WARDOGS">WARDOGS</option>
-              <option value="Counter-Strike 2">Counter-Strike 2</option>
-              <option value="REMATCH">REMATCH</option>
-              <option value="Arkheron">Arkheron</option>
-              <option value="Valorant">Valorant</option>
-              <option value="Marvel Rivals">Marvel Rivals</option>
-              <option value="Deadlock">Deadlock</option>
-              <option value="The Finals">The Finals</option>
-              <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-              <option value="Rocket League">Rocket League</option>
-              <option value="Dota 2">Dota 2</option>
-              <option value="Rainbow Six Siege">Rainbow Six Siege</option>
-              <option value="all">🎮 All Games Combined</option>
+              <option value="all" selected>🎮 All Games</option>
+              <option value="WARDOGS">🐕 WARDOGS</option>
+              <option value="Rob Run">🏃 Rob Run</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey</option>
             </select>
           </div>
         </div>
@@ -2111,7 +2019,7 @@
             <div style="display: flex; align-items: center; gap: 1rem;">
               <span class="lobby-game-tag" style="background: rgba(0, 230, 118, 0.2); color: var(--accent-green); font-size: 0.85rem; font-weight: 900;">VICTORY (13 - 9)</span>
               <div>
-                <h4 style="font-size: 1rem; font-weight: 800;">Counter-Strike 2 • de_mirage</h4>
+                <h4 style="font-size: 1rem; font-weight: 800;">WARDOGS • Sector 4 Outpost</h4>
                 <p style="font-size: 0.8rem; color: var(--text-muted);">Mode: 5v5 Captain Draft • MVP: <strong style="color: var(--accent-gold);">👑 You (Host)</strong></p>
               </div>
             </div>
@@ -2130,7 +2038,7 @@
             <div style="display: flex; align-items: center; gap: 1rem;">
               <span class="lobby-game-tag" style="background: rgba(255, 82, 82, 0.2); color: #ff5252; font-size: 0.85rem; font-weight: 900;">DEFEAT (11 - 13)</span>
               <div>
-                <h4 style="font-size: 1rem; font-weight: 800;">Valorant • Ascent</h4>
+                <h4 style="font-size: 1rem; font-weight: 800;">Zealot Hockey • Frozen Citadel</h4>
                 <p style="font-size: 0.8rem; color: var(--text-muted);">Mode: 5v5 Highest MMR • MVP: <strong style="color: var(--accent-cyan);">Valkyrie_CS</strong></p>
               </div>
             </div>
@@ -2166,17 +2074,9 @@
       <div style="margin-bottom: 0.8rem;">
         <label style="font-size: 0.72rem; font-weight: 800; color: var(--accent-cyan); text-transform: uppercase;">Select Queue Game</label>
         <select class="input-field" style="font-size: 0.8rem; padding: 0.3rem 0.5rem; margin-top: 0.2rem;" id="floatingWidgetGameSelect">
-          <option value="WARDOGS">WARDOGS</option>
-          <option value="Counter-Strike 2">🎯 CS2 5v5 Premier</option>
-          <option value="Empulse">⚡ Empulse 5v5 Cyber Arena</option>
-          <option value="REMATCH">🔥 REMATCH 5v5 Champion</option>
-          <option value="Arkheron">⚔️ Arkheron 12-Player Spire</option>
-          <option value="Valorant">🔴 Valorant 5v5 Ranked</option>
-          <option value="Marvel Rivals">💎 Marvel Rivals 6v6</option>
-          <option value="Deadlock">🔮 Deadlock 6v6 Scrim</option>
-          <option value="Slapshot: Rebound">🏒 Slapshot: Rebound 3v3</option>
-          <option value="Rocket League">⚽ Rocket League 2v2</option>
-          <option value="Rainbow Six Siege">🛡️ Rainbow Six Siege</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS</option>
+          <option value="Rob Run">🏃 Rob Run</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey</option>
         </select>
       </div>
 
@@ -2263,12 +2163,9 @@
           <div class="auth-input-group">
             <label>Primary Game Title</label>
             <select id="regPrimaryGame" class="auth-input">
-              <option value="WARDOGS">WARDOGS</option>
-              <option value="Counter-Strike 2">Counter-Strike 2 (5v5 Premier)</option>
-              <option value="Valorant">Valorant (Radiant Circuit)</option>
-              <option value="Teams Arena">Teams Arena ($50k Circuit)</option>
-              <option value="Rocket League">Rocket League (3v3 High Octane)</option>
-              <option value="Slapshot: Rebound">Slapshot: Rebound (3v3 Arena)</option>
+              <option value="WARDOGS" selected>🐕 WARDOGS ($5,000)</option>
+              <option value="Rob Run">🏃 Rob Run ($3,500)</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey ($3,000)</option>
             </select>
           </div>
           <div style="margin-bottom: 1.2rem; font-size: 0.8rem; color: var(--text-muted);">
@@ -2345,41 +2242,18 @@
       <div style="margin-bottom: 1.2rem;">
         <label class="input-label" style="color: var(--accent-gold);">⭐ Quick Pick Game Roster</label>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem;" id="queueGameQuickGrid">
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Counter-Strike 2')">🎯 CS2 Premier</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Empulse')">⚡ Empulse</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('REMATCH')">🔥 REMATCH</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Arkheron')">⚔️ Arkheron</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Valorant')">🔴 Valorant</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Marvel Rivals')">💎 Marvel Rivals</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Deadlock')">🔮 Deadlock</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Slapshot: Rebound')">🏒 Slapshot: Rebound</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Rocket League')">⚽ Rocket League</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Rainbow Six Siege')">🛡️ R6 Siege</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('WARDOGS')">🐕 WARDOGS</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Rob Run')">🏃 Rob Run</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.app.selectQueueGameTitle('Zealot Hockey')">🏒 Zealot Hockey</button>
         </div>
       </div>
 
       <div class="input-group">
         <label class="input-label">All Game Titles (Full Roster)</label>
         <select class="input-field" id="queueSelectGame">
-          <option value="WARDOGS">WARDOGS</option>
-          <option value="Counter-Strike 2">Counter-Strike 2 (5v5 Premier Scrim)</option>
-          <option value="Empulse">Empulse (5v5 Cyber Arena)</option>
-          <option value="REMATCH">REMATCH (5v5 Champion Scrims)</option>
-          <option value="Arkheron">Arkheron (12-Player Cyber Spire)</option>
-          <option value="Valorant">Valorant (5v5 Competitive Ranked)</option>
-          <option value="Marvel Rivals">Marvel Rivals (6v6 Competitive)</option>
-          <option value="Deadlock">Deadlock (6v6 Lane Conquest)</option>
-          <option value="The Finals">The Finals (Cashout Tournament)</option>
-          <option value="Slapshot: Rebound">Slapshot: Rebound (3v3 Puck Arena)</option>
-          <option value="Rocket League">Rocket League (2v2 Competitive)</option>
-          <option value="Rainbow Six Siege">Rainbow Six Siege (5v5 Ranked)</option>
-          <option value="Dota 2">Dota 2 (Captains Mode Draft)</option>
-          <option value="Overwatch 2">Overwatch 2 (5v5 Competitive)</option>
-          <option value="League of Legends">League of Legends (5v5 Summoner's Rift)</option>
-          <option value="FiveM GTA RP">FiveM GTA RP (Custom Server Connect)</option>
-          <option value="Fortnite">Fortnite (Custom Scrims)</option>
-          <option value="StarCraft II">StarCraft II (1v1 Ladder)</option>
-          <option value="PUBG">PUBG: Battlegrounds (Squad Scrims)</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS</option>
+          <option value="Rob Run">🏃 Rob Run</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey</option>
         </select>
       </div>
 
@@ -2444,20 +2318,16 @@
 
       <div class="input-group">
         <label class="input-label">Announcement Title / Headline</label>
-        <input type="text" class="input-field" id="announcementTitle" placeholder="e.g. 🔴 CS2 $1,000 Major Scrim Finals Watch Party! 🎁 500 CL-Points Giveaway!">
+        <input type="text" class="input-field" id="announcementTitle" placeholder="e.g. 🔴 Rob Run $1,000 Major Finals Watch Party! 🎁 500 CL-Points Giveaway!">
       </div>
 
       <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
         <div>
           <label class="input-label">Game Title</label>
           <select class="input-field" id="announcementGame">
-            <option value="WARDOGS">WARDOGS</option>
-            <option value="Counter-Strike 2">Counter-Strike 2</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Arkheron">Arkheron</option>
-            <option value="Valorant">Valorant</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
@@ -2509,14 +2379,9 @@
         <div>
           <label class="input-label">Target Game Title</label>
           <select class="input-field" id="poolRegisterGame">
-            <option value="WARDOGS" selected>WARDOGS</option>
-            <option value="Counter-Strike 2">Counter-Strike 2</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Arkheron">Arkheron</option>
-            <option value="Valorant">Valorant</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
@@ -2583,37 +2448,18 @@
         <div class="input-group">
           <label class="input-label">Game Title</label>
           <select class="input-field" id="newLobbyGame">
-            <option value="Counter-Strike 2">Counter-Strike 2</option>
-            <option value="Valorant">Valorant</option>
-            <option value="WARDOGS">WARDOGS</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
-            <option value="Rocket League">Rocket League</option>
-            <option value="Deadlock">Deadlock</option>
-            <option value="The Finals">The Finals</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Rainbow Six Siege">Rainbow Six Siege</option>
-            <option value="Dota 2">Dota 2</option>
-            <option value="Overwatch 2">Overwatch 2</option>
-            <option value="Arkheron">Arkheron</option>
-            <option value="Pacifica Crime 5v5">Pacifica Crime 5v5</option>
-            <option value="StarCraft II">StarCraft II</option>
-            <option value="PUBG">PUBG: Battlegrounds</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
         <div class="input-group">
           <label class="input-label">Max Players & Format</label>
           <select class="input-field" id="newLobbyMax">
-            <option value="10">10 Players (5v5 Scrim)</option>
-            <option value="14">14 Players (7v7 Tactical Fireteam)</option>
-            <option value="12">12 Players (6v6 Rivals / Deadlock)</option>
-            <option value="6">6 Players (3v3 Arena / Rocket / Finals)</option>
-            <option value="4">4 Players (2v2 Wingman)</option>
-            <option value="2">2 Players (1v1 Duel)</option>
-            <option value="20">20 Players (10v10 Big Team)</option>
-            <option value="99">99 Players (33v33v33 WARDOGS)</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
       </div>
@@ -2670,13 +2516,9 @@
           <span style="font-size: 0.72rem; color: var(--accent-purple);">Draft Roster Size</span>
         </label>
         <select class="input-field" id="newLobbyDraftPlayers">
-          <option value="10">10 Players (5v5 Standard Draft)</option>
-          <option value="4">4 Players (2v2 Wingman Draft)</option>
-          <option value="6">6 Players (3v3 Arena Draft)</option>
-          <option value="8">8 Players (4v4 Scrim Draft)</option>
-          <option value="12">12 Players (6v6 Rivals / Deadlock Draft)</option>
-          <option value="14">14 Players (7v7 Fireteam Draft)</option>
-          <option value="20">20 Players (10v10 Big Team Draft)</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS</option>
+          <option value="Rob Run">🏃 Rob Run</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey</option>
         </select>
       </div>
 
@@ -2774,13 +2616,9 @@
           <span style="font-size: 0.72rem; color: var(--accent-purple);">Draft Roster Capacity</span>
         </label>
         <select class="input-field" id="hostSettingsDraftCount">
-          <option value="10">10 Players (5v5 Standard Draft)</option>
-          <option value="4">4 Players (2v2 Wingman Draft)</option>
-          <option value="6">6 Players (3v3 Arena Draft)</option>
-          <option value="8">8 Players (4v4 Scrim Draft)</option>
-          <option value="12">12 Players (6v6 Rivals / Deadlock Draft)</option>
-          <option value="14">14 Players (7v7 Fireteam Draft)</option>
-          <option value="20">20 Players (10v10 Big Team Draft)</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS</option>
+          <option value="Rob Run">🏃 Rob Run</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey</option>
         </select>
       </div>
 
@@ -2951,20 +2789,9 @@
         <div class="input-group">
           <label class="input-label">Primary Game</label>
           <select class="input-field" id="teamChannelGame">
-            <option value="Counter-Strike 2">Counter-Strike 2</option>
-            <option value="Valorant">Valorant</option>
-            <option value="WARDOGS">WARDOGS</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
-            <option value="Rocket League">Rocket League</option>
-            <option value="Deadlock">Deadlock</option>
-            <option value="The Finals">The Finals</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Rainbow Six Siege">Rainbow Six Siege</option>
-            <option value="Dota 2">Dota 2</option>
-            <option value="Overwatch 2">Overwatch 2</option>
-            <option value="Arkheron">Arkheron</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
@@ -3041,20 +2868,9 @@
         <div class="input-group">
           <label class="input-label">Game</label>
           <select class="input-field" id="privateLobbyGameInput">
-            <option value="Counter-Strike 2">Counter-Strike 2</option>
-            <option value="Valorant">Valorant</option>
-            <option value="WARDOGS">WARDOGS</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
-            <option value="Rocket League">Rocket League</option>
-            <option value="Deadlock">Deadlock</option>
-            <option value="The Finals">The Finals</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Rainbow Six Siege">Rainbow Six Siege</option>
-            <option value="Dota 2">Dota 2</option>
-            <option value="Overwatch 2">Overwatch 2</option>
-            <option value="Arkheron">Arkheron</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
@@ -3146,17 +2962,15 @@
 
       <div class="input-group">
         <label class="input-label">Tournament Title</label>
-        <input type="text" class="input-field" id="newTourneyTitle" value="$500 Valorant Diamond Clash">
+        <input type="text" class="input-field" id="newTourneyTitle" value="$500 Rob Run Championship">
       </div>
 
       <div class="input-group">
         <label class="input-label">Game Title</label>
         <select class="input-field" id="newTourneyGame">
-          <option value="Valorant">Valorant</option>
-          <option value="WARDOGS">WARDOGS</option>
-          <option value="Counter-Strike 2">Counter-Strike 2</option>
-          <option value="Rocket League">Rocket League</option>
-          <option value="Slapshot: Rebound">Slapshot: Rebound</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS</option>
+          <option value="Rob Run">🏃 Rob Run</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey</option>
         </select>
       </div>
 
@@ -3201,7 +3015,7 @@
           <div>
             <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-gold); font-weight: 900;">Locked Draft Game:</div>
             <div style="font-size: 1.15rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 0.5rem;" id="draftLockedGameDisplay">
-              <span id="draftLockedGameTitle">Counter-Strike 2</span>
+              <span id="draftLockedGameTitle">WARDOGS</span>
               <span style="font-size: 0.72rem; padding: 0.2rem 0.5rem; background: rgba(255,215,0,0.15); color: var(--accent-gold); border: 1px solid var(--accent-gold); border-radius: 4px; font-weight: 800;">GAME LOCKED</span>
             </div>
           </div>
@@ -3294,7 +3108,7 @@
       </div>
 
       <div style="background: rgba(0, 0, 0, 0.4); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
-        <h4 style="font-size: 1.1rem; color: var(--accent-cyan); margin-bottom: 0.8rem;" id="summaryTourneyTitle">Valorant Diamond Clash</h4>
+        <h4 style="font-size: 1.1rem; color: var(--accent-cyan); margin-bottom: 0.8rem;" id="summaryTourneyTitle">Rob Run Championship</h4>
         <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
           <span style="color: var(--text-muted);">Hosting Plan Fee:</span>
           <span id="summaryPlanFee" style="font-weight: 700;">$35.00 USD</span>
@@ -3625,7 +3439,7 @@
     <div class="modal-card match-found-modal">
       <div style="font-size: 2.8rem; margin-bottom: 0.5rem; animation: bounce 1s infinite alternate;">🔥</div>
       <h2 style="font-size: 1.8rem; font-weight: 900; color: var(--accent-green); margin-bottom: 0.3rem;" id="matchFoundTitle">MATCH READY!</h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;" id="matchFoundServerName">Counter-Strike 2 • 5v5 Premier Scrim (de_mirage)</p>
+      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;" id="matchFoundServerName">WARDOGS • 33v33v33 Tri-Faction Ranked (Sector 4 Outpost)</p>
 
       <div style="background: rgba(0, 0, 0, 0.5); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(0, 230, 118, 0.3);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
@@ -3671,17 +3485,9 @@
         <div>
           <label style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; display: block; margin-bottom: 0.3rem;">Select Competitive Title</label>
           <select class="input-field" id="vetoGameSelect" onchange="window.app.openMapVetoModal(this.value)">
-            <option value="WARDOGS">WARDOGS</option>
-            <option value="Counter-Strike 2">Counter-Strike 2 (7 Maps)</option>
-            <option value="Valorant">Valorant (6 Maps)</option>
-            <option value="Empulse">Empulse (7 Maps)</option>
-            <option value="REMATCH">REMATCH (4 Maps)</option>
-            <option value="Arkheron">Arkheron (3 Maps)</option>
-            <option value="Marvel Rivals">Marvel Rivals (3 Maps)</option>
-            <option value="Deadlock">Deadlock (2 Maps)</option>
-            <option value="The Finals">The Finals (4 Maps)</option>
-            <option value="Rainbow Six Siege">Rainbow Six Siege (6 Maps)</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound (5 Maps)</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
         <div>
@@ -3773,17 +3579,9 @@
       <div class="input-group">
         <label class="input-label">Select Game Title</label>
         <select class="input-field" id="modalLeagueGameSelect">
-          <option value="WARDOGS">WARDOGS</option>
-          <option value="Counter-Strike 2">Counter-Strike 2 ($5,000)</option>
-          <option value="Valorant">Valorant ($4,000)</option>
-          <option value="Empulse">Empulse ($3,500)</option>
-          <option value="REMATCH">REMATCH ($3,000)</option>
-          <option value="Arkheron">Arkheron ($2,500)</option>
-          <option value="Marvel Rivals">Marvel Rivals ($2,000)</option>
-          <option value="Deadlock">Deadlock ($2,000)</option>
-          <option value="The Finals">The Finals ($3,000)</option>
-          <option value="Rocket League">Rocket League ($2,000)</option>
-          <option value="Slapshot: Rebound">Slapshot: Rebound ($2,500)</option>
+          <option value="WARDOGS" selected>🐕 WARDOGS ($5,000)</option>
+          <option value="Rob Run">🏃 Rob Run ($3,500)</option>
+          <option value="Zealot Hockey">🏒 Zealot Hockey ($3,000)</option>
         </select>
       </div>
 
@@ -4015,14 +3813,9 @@
         <div class="input-group">
           <label class="input-label">Game Title</label>
           <select class="input-field" id="modalTeamGame">
-            <option value="Counter-Strike 2" selected>Counter-Strike 2</option>
-            <option value="Valorant">Valorant</option>
-            <option value="WARDOGS">WARDOGS (33v33v33)</option>
-            <option value="Empulse">Empulse</option>
-            <option value="REMATCH">REMATCH</option>
-            <option value="Marvel Rivals">Marvel Rivals</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound</option>
-            <option value="Rocket League">Rocket League</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
         <div class="input-group">
@@ -4088,7 +3881,7 @@
       </div>
 
       <div style="display: flex; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap;">
-        <span class="lobby-game-tag" style="background: rgba(168, 85, 247, 0.2); color: #d8b4fe; font-weight: 900; border: 1px solid var(--accent-purple);" id="scrimModalGameTag">Counter-Strike 2</span>
+        <span class="lobby-game-tag" style="background: rgba(168, 85, 247, 0.2); color: #d8b4fe; font-weight: 900; border: 1px solid var(--accent-purple);" id="scrimModalGameTag">WARDOGS</span>
         <span class="lobby-game-tag" style="background: rgba(255, 215, 0, 0.15); color: var(--accent-gold);" id="scrimModalMMRTag">2,380 Team ELO</span>
       </div>
 
@@ -4139,7 +3932,7 @@
               <span id="showcasePrivacyBadge" class="team-privacy-pill public" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 800;">🌐 PUBLIC SHOWCASE</span>
             </div>
             <div style="display: flex; align-items: center; gap: 0.8rem; margin-top: 0.35rem; font-size: 0.82rem; color: var(--text-dim); flex-wrap: wrap;">
-              <span id="showcaseTeamGame">🎮 Counter-Strike 2</span>
+              <span id="showcaseTeamGame">🐕 WARDOGS</span>
               <span>•</span>
               <span id="showcaseTeamCaptain">👑 Captain: Sean</span>
               <span>•</span>
@@ -4424,7 +4217,7 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; margin-bottom: 1.2rem;">
         <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.7rem; text-align: center;">
           <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Game</div>
-          <div style="font-size: 0.95rem; font-weight: 800; color: var(--accent-cyan);" id="srvLaunchGameName">Counter-Strike 2</div>
+          <div style="font-size: 0.95rem; font-weight: 800; color: var(--accent-cyan);" id="srvLaunchGameName">WARDOGS</div>
         </div>
         <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 0.7rem; text-align: center;">
           <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Server Address</div>
@@ -4497,17 +4290,9 @@
           <div>
             <label class="input-label" style="color: var(--accent-cyan); font-weight: 800;">Game Title *</label>
             <select id="applyServerGameSelect" required class="input-field" style="width: 100%;">
-              <option value="Counter-Strike 2">🎮 Counter-Strike 2</option>
-              <option value="WARDOGS">🐕 WARDOGS (33v33v33)</option>
-              <option value="Helix Game">🌀 Pacifica (Helix UE5)</option>
-              <option value="Slapshot: Rebound">🏒 Slapshot: Rebound</option>
-              <option value="REMATCH">🔥 REMATCH</option>
-              <option value="Valorant">🎯 Valorant</option>
-              <option value="FiveM GTA RP">🚗 FiveM GTA RP</option>
-              <option value="Arkheron">⚔️ Arkheron</option>
-              <option value="Empulse">⚡ Empulse</option>
-              <option value="Deadlock">💀 Deadlock</option>
-              <option value="The Finals">🏆 The Finals</option>
+              <option value="WARDOGS" selected>🐕 WARDOGS</option>
+              <option value="Rob Run">🏃 Rob Run</option>
+              <option value="Zealot Hockey">🏒 Zealot Hockey</option>
             </select>
           </div>
         </div>
@@ -4626,7 +4411,7 @@
       <!-- Target Server Summary -->
       <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255, 215, 0, 0.15); border-radius: 8px; padding: 0.8rem; margin-bottom: 1.1rem;">
         <div style="font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.2rem;" id="inviteModalServerName">Private Scrim Node</div>
-        <div style="font-size: 0.78rem; color: var(--text-muted);" id="inviteModalServerMeta">Game: CS2 • Host: Cloud9 • Region: NA East</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);" id="inviteModalServerMeta">Game: WARDOGS • Host: Ghost_Dog_99 • Region: NA East</div>
       </div>
 
       <div style="margin-bottom: 1.2rem;">
@@ -4714,18 +4499,15 @@
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
         <div class="input-group">
           <label class="input-label">Tournament Title</label>
-          <input type="text" class="input-field" id="cfgTourneyTitle" value="$1,000 CS2 Premier Cup" placeholder="e.g. $1,000 CS2 Premier Cup">
+          <input type="text" class="input-field" id="cfgTourneyTitle" value="$1,000 Rob Run Premier Cup" placeholder="e.g. $1,000 Rob Run Premier Cup">
         </div>
 
         <div class="input-group">
           <label class="input-label">Esports Game</label>
           <select class="input-field" id="cfgTourneyGame">
-            <option value="Counter-Strike 2">Counter-Strike 2 (5v5)</option>
-            <option value="Valorant">Valorant (5v5)</option>
-            <option value="WARDOGS 33v33v33">WARDOGS (33v33v33 Tri-Faction)</option>
-            <option value="Slapshot: Rebound">Slapshot: Rebound (3v3)</option>
-            <option value="Rocket League">Rocket League (3v3)</option>
-            <option value="Empulse">Empulse (5v5)</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
 
@@ -4806,7 +4588,7 @@
             <span>👾</span> Retro Arcade
           </button>
           <button class="btn btn-secondary chat-theme-select-btn" data-theme-btn="gold" onclick="window.chatVoiceManager.setChatTheme('gold')">
-            <span>🏆</span> CS2 Premier Gold
+            <span>🏆</span> WARDOGS Ranked Gold
           </button>
           <button class="btn btn-secondary chat-theme-select-btn" data-theme-btn="wardog" onclick="window.chatVoiceManager.setChatTheme('wardog')">
             <span>🐕</span> WARDOG Crimson
@@ -4834,10 +4616,9 @@
         <div class="input-group">
           <label class="input-label">Game Title</label>
           <select class="input-field" id="ptGameSelect">
-            <option value="Counter-Strike 2">🎯 Counter-Strike 2</option>
-            <option value="Valorant">🔥 Valorant</option>
-            <option value="Slapshot: Rebound">🏒 Slapshot: Rebound</option>
-            <option value="WARDOGS 33v33v33">🐕 WARDOGS 33v33v33</option>
+            <option value="WARDOGS" selected>🐕 WARDOGS</option>
+            <option value="Rob Run">🏃 Rob Run</option>
+            <option value="Zealot Hockey">🏒 Zealot Hockey</option>
           </select>
         </div>
         <div class="input-group">
@@ -5185,10 +4966,9 @@
       <div>
         <h5 style="color: var(--accent-cyan); font-size: 0.95rem; font-weight: 800; margin-bottom: 0.8rem;">🔌 Server Connect & Protocols</h5>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
-          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.85:27015', game: 'Counter-Strike 2', title: 'CS2 128-Tick Premier Server Node' })">🎯 CS2 128-Tick Premier Server Node</a></li>
-          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.130:27015', game: 'Slapshot: Rebound', title: 'Slapshot: Rebound 3v3 Puck Arena' })">🏒 Slapshot: Rebound 3v3 Puck Arena</a></li>
-          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.110:27015', game: 'REMATCH', title: 'REMATCH 5v5 Competitive Node' })">🔥 REMATCH 5v5 Competitive Node</a></li>
-          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.115:27015', game: 'Arkheron', title: 'Arkheron 12-Player Cyber Spire' })">⚔️ Arkheron 12-Player Cyber Spire</a></li>
+          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.85:7778', game: 'WARDOGS', title: 'WARDOGS 33v33v33 Ranked Node' })">🐕 WARDOGS 33v33v33 Ranked Node</a></li>
+          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.90:7779', game: 'Rob Run', title: 'Rob Run Competitive Arena Node' })">🏃 Rob Run Competitive Arena Node</a></li>
+          <li><a href="javascript:void(0)" style="color: var(--text-main); text-decoration: none;" onclick="window.app.launchServerProtocol({ serverIp: '192.168.1.130:27015', game: 'Zealot Hockey', title: 'Zealot Hockey 3v3 Ice Arena' })">🏒 Zealot Hockey 3v3 Ice Arena</a></li>
         </ul>
       </div>
 

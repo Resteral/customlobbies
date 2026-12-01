@@ -21,151 +21,41 @@ class EloEngine {
 
     // Max player capacity per game mode
     this.gameCapacities = {
-      'WARDOGS': 14,
-      'Counter-Strike 2': 10,
-      'CS2 Retake (Bomb Defusal)': 8,
-      'CS2 Execute (Tactical Scrims)': 10,
-      'CS2 1v1 Arena (Aim Map)': 2,
-      'CS2 Gun Game (Arms Race)': 12,
-      'CS2 Deathmatch (FFA DM)': 16,
-      'CS2 HNS (Hide & Seek)': 16,
-      'CS2 Surf (Tier 1-6)': 16,
-      'CS2 KZ / Climb (Bhop)': 12,
-      'CS2 Zombie Escape': 20,
-      'Valorant': 10,
-      'REMATCH': 10,
-      'Arkheron': 10,
-      'Empulse': 10,
-      'Empulse 5v5 Cyber Arena': 10,
-      'Empulse Overcharge Control': 12,
-      'Empulse 10v10 Domination': 20,
-      'Empulse 1v1 Railgun Duel': 2,
-      'Empulse Electro Speedrun': 16,
-      'Marvel Rivals': 12,
-      'Deadlock': 12,
-      'The Finals': 6,
-      'Overwatch 2': 10,
-      'League of Legends': 10,
-      'Fortnite': 16,
-      'Dota 2': 10,
-      'StarCraft II': 2,
-      'PUBG': 16,
-      'Rainbow Six Siege': 10,
-      'FiveM GTA RP': 16,
-      'Rocket League': 6,
-      'Slapshot: Rebound': 6
+      'WARDOGS': 99,
+      'Rob Run': 10,
+      'Zealot Hockey': 6
     };
 
     // Native Rank Systems per Game Title
     this.gameRankSystems = {
-      'REMATCH': [
-        { min: 0, max: 400, name: 'Rookie Tier', badge: '⚪ Rookie', color: '#a0a0a0' },
-        { min: 401, max: 800, name: 'Challenger Tier', badge: '🩵 Challenger', color: '#00e5ff' },
-        { min: 801, max: 1400, name: 'Elite Tier', badge: '💎 Elite', color: '#b388ff' },
-        { min: 1401, max: 2000, name: 'Master Division', badge: '🔮 Master', color: '#aa00ff' },
-        { min: 2001, max: 9999, name: 'Rematch Champion', badge: '🔥 Rematch Champ', color: '#ff1744' }
+      'WARDOGS': [
+        { min: 0, max: 500, name: 'Recruit Operative', badge: '⚪ Recruit', color: '#a0a0a0' },
+        { min: 501, max: 1100, name: 'Vanguard Trooper', badge: '🩵 Vanguard', color: '#00e5ff' },
+        { min: 1101, max: 1700, name: 'Battalion Sergeant', badge: '🟢 Sergeant', color: '#00e676' },
+        { min: 1701, max: 2300, name: 'Sector Commander', badge: '💎 Commander', color: '#b388ff' },
+        { min: 2301, max: 9999, name: 'WARDOG General', badge: '🐕 WARDOG General', color: '#ffab00' }
       ],
-      'Arkheron': [
-        { min: 0, max: 500, name: 'Initiated Gladiator', badge: '🤎 Initiated', color: '#cd7f32' },
-        { min: 501, max: 1100, name: 'Cyber Gladiator', badge: '⚔️ Cyber Gladiator', color: '#00e5ff' },
-        { min: 1101, max: 1800, name: 'Apex Archon', badge: '🏛️ Apex Archon', color: '#ffd700' },
-        { min: 1801, max: 9999, name: 'Arkheron Overlord', badge: '👑 Arkheron Overlord', color: '#ff1744' }
+      'Rob Run': [
+        { min: 0, max: 400, name: 'Rookie Runner', badge: '⚪ Rookie', color: '#a0a0a0' },
+        { min: 401, max: 900, name: 'Street Sprinter', badge: '🩵 Sprinter', color: '#00e5ff' },
+        { min: 901, max: 1500, name: 'Vault Raider', badge: '🥇 Vault Raider', color: '#ffd700' },
+        { min: 1501, max: 2100, name: 'Master Heister', badge: '💎 Master Heister', color: '#b388ff' },
+        { min: 2101, max: 9999, name: 'Rob Run Legend', badge: '🏃 Rob Run Legend', color: '#ff1744' }
       ],
-      'Empulse': [
-        { min: 0, max: 400, name: 'Empulse Cadet', badge: '⚪ Cadet', color: '#a0a0a0' },
-        { min: 401, max: 800, name: 'Specialist Operative', badge: '🩵 Specialist', color: '#00e5ff' },
-        { min: 801, max: 1300, name: 'Empulse Commando', badge: '🟢 Commando', color: '#00e676' },
-        { min: 1301, max: 1800, name: 'Apex Striker', badge: '🟣 Apex Striker', color: '#b388ff' },
-        { min: 1801, max: 2300, name: 'Empulse Overlord', badge: '🔮 Overlord', color: '#aa00ff' },
-        { min: 2301, max: 9999, name: 'Empulse Legend', badge: '⚡ Empulse Legend', color: '#ff1744' }
-      ],
-      'Marvel Rivals': [
-        { min: 0, max: 400, name: 'Bronze Rank', badge: '🤎 Bronze', color: '#cd7f32' },
-        { min: 401, max: 800, name: 'Silver Rank', badge: '🥈 Silver', color: '#c0c0c0' },
-        { min: 801, max: 1200, name: 'Gold Rank', badge: '🥇 Gold', color: '#ffd700' },
-        { min: 1201, max: 1600, name: 'Platinum Rank', badge: '🩵 Platinum', color: '#00e5ff' },
-        { min: 1601, max: 2000, name: 'Diamond Rank', badge: '💎 Diamond', color: '#b388ff' },
-        { min: 2001, max: 2500, name: 'Grandmaster', badge: '🔮 Grandmaster', color: '#aa00ff' },
-        { min: 2501, max: 9999, name: 'Eternity Leaderboard', badge: '⚡ Eternity', color: '#ff1744' }
-      ],
-      'Valorant': [
-        { min: 0, max: 200, name: 'Iron 1 - 3', badge: '⚪ Iron', color: '#a0a0a0' },
-        { min: 201, max: 400, name: 'Bronze 1 - 3', badge: '🤎 Bronze', color: '#cd7f32' },
-        { min: 401, max: 600, name: 'Silver 1 - 3', badge: '🥈 Silver', color: '#c0c0c0' },
-        { min: 601, max: 800, name: 'Gold 1 - 3', badge: '🥇 Gold', color: '#ffd700' },
-        { min: 801, max: 1000, name: 'Platinum 1 - 3', badge: '🩵 Platinum', color: '#00e5ff' },
-        { min: 1001, max: 1400, name: 'Diamond 1 - 3', badge: '💎 Diamond', color: '#b388ff' },
-        { min: 1401, max: 1800, name: 'Ascendant 1 - 3', badge: '🟢 Ascendant', color: '#00e676' },
-        { min: 1801, max: 2200, name: 'Immortal 1 - 3', badge: '🟣 Immortal', color: '#d500f9' },
-        { min: 2201, max: 9999, name: 'Radiant Leaderboard', badge: '🔴 Radiant', color: '#ff1744' }
-      ],
-      'Slapshot: Rebound': [
-        { min: 0, max: 500, name: 'Bronze Puck', badge: '🤎 Bronze Puck', color: '#cd7f32' },
-        { min: 501, max: 900, name: 'Silver Puck', badge: '🥈 Silver Puck', color: '#c0c0c0' },
-        { min: 901, max: 1300, name: 'Gold Puck', badge: '🥇 Gold Puck', color: '#ffd700' },
-        { min: 1301, max: 1700, name: 'Platinum Puck', badge: '🩵 Platinum Puck', color: '#00e5ff' },
-        { min: 1701, max: 2100, name: 'Diamond Puck', badge: '💎 Diamond Puck', color: '#b388ff' },
-        { min: 2101, max: 2500, name: 'Master Puck', badge: '🔮 Master Puck', color: '#aa00ff' },
-        { min: 2501, max: 9999, name: 'Slapshot Legend Top 50', badge: '🏒 Slapshot Legend', color: '#ff1744' }
-      ],
-      'Rocket League': [
-        { min: 0, max: 500, name: 'Bronze I - III', badge: '🤎 Bronze', color: '#cd7f32' },
-        { min: 501, max: 800, name: 'Silver I - III', badge: '🥈 Silver', color: '#c0c0c0' },
-        { min: 801, max: 1100, name: 'Gold I - III', badge: '🥇 Gold', color: '#ffd700' },
-        { min: 1101, max: 1400, name: 'Platinum I - III', badge: '🩵 Platinum', color: '#00e5ff' },
-        { min: 1401, max: 1700, name: 'Diamond I - III', badge: '💎 Diamond', color: '#b388ff' },
-        { min: 1701, max: 2000, name: 'Champion I - III', badge: '🟣 Champion', color: '#aa00ff' },
-        { min: 2001, max: 2400, name: 'Grand Champion I - III', badge: '⚽ Grand Champion', color: '#ff1744' },
-        { min: 2401, max: 9999, name: 'Supersonic Legend', badge: '⚡ Supersonic Legend', color: '#00f2fe' }
-      ],
-      'Dota 2': [
-        { min: 0, max: 700, name: 'Herald Tier', badge: '🛡️ Herald', color: '#8d6e63' },
-        { min: 701, max: 1200, name: 'Guardian Tier', badge: '⚔️ Guardian', color: '#78909c' },
-        { min: 1201, max: 1700, name: 'Crusader Tier', badge: '🛡️ Crusader', color: '#26a69a' },
-        { min: 1701, max: 2200, name: 'Archon Tier', badge: '📜 Archon', color: '#ffa726' },
-        { min: 2201, max: 2700, name: 'Legend Tier', badge: '👑 Legend', color: '#ab47bc' },
-        { min: 2701, max: 3200, name: 'Ancient Tier', badge: '🏛️ Ancient', color: '#42a5f5' },
-        { min: 3201, max: 4000, name: 'Divine Tier', badge: '✨ Divine', color: '#ffca28' },
-        { min: 4001, max: 9999, name: 'Immortal Leaderboard', badge: '🔥 Immortal', color: '#ef5350' }
-      ],
-      'Rainbow Six Siege': [
-        { min: 0, max: 600, name: 'Copper I - V', badge: '🤎 Copper', color: '#8d6e63' },
-        { min: 601, max: 1000, name: 'Bronze I - V', badge: '🥉 Bronze', color: '#cd7f32' },
-        { min: 1001, max: 1400, name: 'Silver I - V', badge: '🥈 Silver', color: '#c0c0c0' },
-        { min: 1401, max: 1800, name: 'Gold I - V', badge: '🥇 Gold', color: '#ffd700' },
-        { min: 1801, max: 2200, name: 'Platinum I - V', badge: '🩵 Platinum', color: '#00e5ff' },
-        { min: 2201, max: 2600, name: 'Emerald I - V', badge: '🟢 Emerald', color: '#00e676' },
-        { min: 2601, max: 3000, name: 'Diamond I - V', badge: '💎 Diamond', color: '#b388ff' },
-        { min: 3001, max: 9999, name: 'Champions Leaderboard', badge: '🛡️ Champions', color: '#ff1744' }
-      ],
-      'Slapshot: Rebound': [
+      'Zealot Hockey': [
         { min: 0, max: 800, name: 'Rookie Puck', badge: '🏒 Rookie', color: '#8d6e63' },
         { min: 801, max: 1500, name: 'Amateur Skater', badge: '⛸️ Amateur', color: '#c0c0c0' },
         { min: 1501, max: 2200, name: 'Pro Playmaker', badge: '⚡ Playmaker', color: '#ffd700' },
         { min: 2201, max: 2800, name: 'Master Captain', badge: '👑 Master', color: '#00e5ff' },
-        { min: 2801, max: 9999, name: 'Slapshot Legend League', badge: '🔥 Slapshot Legend', color: '#ff1744' }
+        { min: 2801, max: 9999, name: 'Zealot Hockey Legend', badge: '🔥 Zealot Legend', color: '#ff1744' }
       ]
     };
 
     // Competitive Map Pools
     this.mapPools = {
       'WARDOGS': ['Amber Strike Frontline', 'Sector 4 Outpost', 'Iron Border Citadel', 'Titan Canyon Trench', 'Vanguard Airfield', 'Black Sands Refinery'],
-      'Counter-Strike 2': ['Mirage', 'Inferno', 'Nuke', 'Anubis', 'Ancient', 'Dust II', 'Vertigo'],
-      'Valorant': ['Ascent', 'Bind', 'Haven', 'Split', 'Lotus', 'Sunset', 'Abyss'],
-      'REMATCH': ['Nexus Arena', 'Cyber City', 'Sub-Zero Station', 'Viper Base', 'Orbital Skyway'],
-      'Arkheron': ['Arkheron Spire', 'Quantum Ruins', 'Oblivion Core', 'Astral Nexus'],
-      'Empulse': ['Empulse Facility', 'Neon Skyline', 'Pulse Station', 'Cyber Core', 'Overcharge Dome', 'Vector Sector', 'Hyperion Matrix'],
-      'Marvel Rivals': ['Tokyo 2099', 'Yggsgard', 'Wakanda Imperial', 'Hydra Base Alpha', 'Midgard Crossing'],
-      'Deadlock': ['Cursed City Canyons', 'Midtown Lanes', 'Amber District', 'Rooftop Traverse'],
-      'The Finals': ['Monaco', 'Seoul', 'Las Vegas', 'Skyway Stadium', 'Kyoto 1568'],
-      'Rainbow Six Siege': ['Clubhouse', 'Oregon', 'Bank', 'Kafe', 'Chalet', 'Consulate', 'Border'],
-      'Dota 2': ['Radiant Side', 'Dire Side', 'Captains Mode Draft'],
-      'Overwatch 2': ['King\'s Row', 'Circuit Royal', 'Midtown', 'Esperança', 'Colosseo', 'Lijiang Tower'],
-      'League of Legends': ['Summoner\'s Rift (Blue Side)', 'Summoner\'s Rift (Red Side)', 'Howling Abyss (ARAM)'],
-      'Fortnite': ['Mega City Battleground', 'Tilted Towers Classic', 'Loot Lake Scrims', 'Zero Build Arena'],
-      'PUBG': ['Erangel Military Base', 'Miramar Pecado', 'Taego Terminal', 'Vikendi Podvosto'],
-      'Rocket League': ['DFH Stadium', 'Mannfield', 'Champions Field', 'Urban Central', 'Utopia Coliseum', 'Beckwith Park'],
-      'Slapshot: Rebound': ['Puck Arena Stadium', 'Cyber Ice Rink', 'Frozen Coliseum', 'Neon Rink', 'Metro Ice Center']
+      'Rob Run': ['Downtown Vault', 'Neon Subway', 'Skyline Rooftops', 'Harbor Docks', 'Bank Central'],
+      'Zealot Hockey': ['Zealot Ice Arena', 'Frozen Coliseum', 'Neon Rink', 'Metro Ice Center', 'Glacier Stadium']
     };
   }
 
@@ -194,14 +84,14 @@ class EloEngine {
   }
 
   getGameMapPool(gameName) {
-    if (!gameName) return this.mapPools['Counter-Strike 2'];
+    if (!gameName) return this.mapPools['WARDOGS'];
     if (this.mapPools[gameName]) return this.mapPools[gameName];
     for (const [k, v] of Object.entries(this.mapPools)) {
       if (gameName.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(gameName.toLowerCase())) {
         return v;
       }
     }
-    return this.mapPools['Counter-Strike 2'];
+    return this.mapPools['WARDOGS'];
   }
 
   // Calculate ELO Rating Change

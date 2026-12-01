@@ -8,16 +8,16 @@ class TournamentsStoreEngine {
     this.pendingTournamentData = null;
 
     this.accountTrophies = [
-      { id: 1, title: '$1,000 CS2 Open Champion', icon: '🏆', date: 'Aug 2026', game: 'Counter-Strike 2', tier: 'Grand Championship' },
-      { id: 2, title: 'Valorant Diamond Clash Winner', icon: '🥇', date: 'Jul 2026', game: 'Valorant', tier: 'Pro Esports' },
-      { id: 3, title: 'CustomLobbies Grandmaster 2026', icon: '👑', date: 'Jun 2026', game: 'Rocket League', tier: 'League Finals' }
+      { id: 1, title: '$1,000 Rob Run Open Champion', icon: '🏆', date: 'Aug 2026', game: 'Rob Run', tier: 'Grand Championship' },
+      { id: 2, title: 'Zealot Hockey Frozen Cup Winner', icon: '🥇', date: 'Jul 2026', game: 'Zealot Hockey', tier: 'Pro Esports' },
+      { id: 3, title: 'WARDOGS Amber Strike Commander', icon: '👑', date: 'Jun 2026', game: 'WARDOGS', tier: 'League Finals' }
     ];
 
     this.leagueEvents = [
-      { id: 201, date: 'AUG 12', title: 'CS2 5v5 Summer Scrim League - Week 1', game: 'CS2', time: '7:00 PM EST', prize: '$1,500', status: 'Registration Open' },
-      { id: 202, date: 'AUG 15', title: 'Valorant $500 Diamond Clash Bracket', game: 'Valorant', time: '6:00 PM EST', prize: '$500', status: 'Upcoming' },
-      { id: 203, date: 'AUG 18', title: 'Rocket League 2v2 Grandmaster Cup', game: 'Rocket League', time: '8:00 PM EST', prize: '$750', status: 'Upcoming' },
-      { id: 204, date: 'AUG 22', title: 'Slapshot: Rebound 3v3 Puck Championship', game: 'Slapshot', time: '5:00 PM EST', prize: '$2,000', status: 'Registration Open' }
+      { id: 201, date: 'AUG 12', title: 'WARDOGS 33v33v33 Tri-Faction War - Week 1', game: 'WARDOGS', time: '7:00 PM EST', prize: '$1,500', status: 'Registration Open' },
+      { id: 202, date: 'AUG 15', title: 'Rob Run $500 Vault Heist Bracket', game: 'Rob Run', time: '6:00 PM EST', prize: '$500', status: 'Upcoming' },
+      { id: 203, date: 'AUG 18', title: 'Zealot Hockey 3v3 Frozen Cup', game: 'Zealot Hockey', time: '8:00 PM EST', prize: '$750', status: 'Upcoming' },
+      { id: 204, date: 'AUG 22', title: 'Rob Run Grand Championship Qualifier', game: 'Rob Run', time: '5:00 PM EST', prize: '$2,000', status: 'Registration Open' }
     ];
 
     this.banners = [
@@ -31,8 +31,8 @@ class TournamentsStoreEngine {
     this.tournaments = [
       {
         id: 101,
-        title: 'CustomLobbies $1,000 CS2 Open Cup',
-        game: 'Counter-Strike 2',
+        title: 'CustomLobbies $1,000 Rob Run Open Cup',
+        game: 'Rob Run',
         prizePool: '$1,000 USD',
         hostingPlan: 'Pro Esports ($35 Fee Paid)',
         entryFee: 'Free',
@@ -102,7 +102,7 @@ class TournamentsStoreEngine {
 
   submitConfiguredTournament() {
     const title = document.getElementById('cfgTourneyTitle')?.value.trim() || 'Custom Tournament';
-    const game = document.getElementById('cfgTourneyGame')?.value || 'Counter-Strike 2';
+    const game = document.getElementById('cfgTourneyGame')?.value || 'Rob Run';
     const format = document.getElementById('cfgTourneyFormat')?.value || '8-single';
     const seeding = document.getElementById('cfgTourneySeeding')?.value || 'elo';
     const prize = document.getElementById('cfgTourneyPrize')?.value.trim() || '$1,000 USD';
@@ -375,14 +375,14 @@ class TournamentsStoreEngine {
     let html = daysOfWeek.map(d => `<div class="calendar-header-day">${d}</div>`).join('');
 
     const eventMap = {
-      4: { title: '🎯 CS2 1v1 Aim Arena', class: 'event-tag-cs2' },
-      8: { title: '⚡ Empulse Cyber Scrim', class: 'event-tag-empulse' },
-      12: { title: '🏆 CS2 $1.5k Summer Scrim', class: 'event-tag-cs2' },
-      15: { title: '🔴 Valorant $500 Clash', class: 'event-tag-valorant' },
-      18: { title: '⚽ Rocket League 2v2', class: 'event-tag-rematch' },
-      22: { title: '🏆 Apex 3v3 Arena $2k', class: 'event-tag-arkheron' },
-      25: { title: '🔥 REMATCH 5v5 Finals', class: 'event-tag-rematch' },
-      29: { title: '⚔️ Arkheron Spire Scrims', class: 'event-tag-arkheron' }
+      4: { title: '🏃 Rob Run Speed Heist Cup', class: 'event-tag-cs2' },
+      8: { title: '🐕 WARDOGS 99-Player Ranked', class: 'event-tag-empulse' },
+      12: { title: '🏆 Rob Run $1.5k Summer Cup', class: 'event-tag-cs2' },
+      15: { title: '🏒 Zealot Hockey $500 Clash', class: 'event-tag-valorant' },
+      18: { title: '🏒 Zealot Hockey 3v3 Cup', class: 'event-tag-rematch' },
+      22: { title: '🐕 WARDOGS Tri-Faction $2k', class: 'event-tag-arkheron' },
+      25: { title: '🏃 Rob Run Finals', class: 'event-tag-rematch' },
+      29: { title: '🏒 Zealot Hockey Ice Finals', class: 'event-tag-arkheron' }
     };
 
     for (let day = 1; day <= 30; day++) {

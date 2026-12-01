@@ -3,8 +3,8 @@ class WidgetBuilderEngine {
   constructor() {
     this.audioCtx = null;
     this.recordedClips = [
-      { id: 1, title: 'CS2 1v4 Clutch Mirage Ace', duration: '0:24', author: 'ApexGod99', date: 'Just Now', upvotes: 38, thumb: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&auto=format&fit=crop&q=80' },
-      { id: 2, title: 'Valorant Radiant Headshot Spray', duration: '0:18', author: 'Valkyrie_CS', date: '2h ago', upvotes: 24, thumb: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=80' }
+      { id: 1, title: 'WARDOGS 5K Sector Outpost Clutch', duration: '0:24', author: 'ApexGod99', date: 'Just Now', upvotes: 38, thumb: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&auto=format&fit=crop&q=80' },
+      { id: 2, title: 'Zealot Hockey Overtime Hat Trick', duration: '0:18', author: 'Valkyrie_CS', date: '2h ago', upvotes: 24, thumb: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400&auto=format&fit=crop&q=80' }
     ];
   }
 

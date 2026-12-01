@@ -4,7 +4,7 @@ class CustomLobbiesApp {
     this.activeQueue = false;
     this.queueTimerInterval = null;
     this.queueSeconds = 0;
-    this.currentDraftGame = 'Counter-Strike 2';
+    this.currentDraftGame = 'WARDOGS';
     this.activeFilter = 'all';
     this.captainSelectionMode = 'highest_mmr';
     this.bannedMaps = new Set();
@@ -29,26 +29,11 @@ class CustomLobbiesApp {
     // Expanded Game Roster
     this.allGames = [
       'WARDOGS',
-      'Counter-Strike 2',
-      'REMATCH',
-      'Arkheron',
-      'Valorant',
-      'Marvel Rivals',
-      'Deadlock',
-      'The Finals',
-      'Overwatch 2',
-      'League of Legends',
-      'Dota 2',
-      'StarCraft II',
-      'PUBG',
-      'Empulse',
-      'Rainbow Six Siege',
-      'FiveM GTA RP',
-      'Rocket League',
-      'Slapshot: Rebound'
+      'Rob Run',
+      'Zealot Hockey'
     ];
 
-    this.favoriteGames = new Set(['WARDOGS', 'Counter-Strike 2', 'REMATCH', 'Arkheron', 'Valorant', 'Marvel Rivals', 'Dota 2', 'FiveM GTA RP', 'Slapshot: Rebound']);
+    this.favoriteGames = new Set(['WARDOGS', 'Rob Run', 'Zealot Hockey']);
     this.loadFavorites();
 
     this.isAutoJoinActive = false;
@@ -64,7 +49,7 @@ class CustomLobbiesApp {
     this.lobbyFilterType = 'public_with_players';
     this.lobbies = [];
     
-    this.selectedLeaderboardGame = 'Counter-Strike 2';
+    this.selectedLeaderboardGame = 'WARDOGS';
     this.selectedLeaderboardRegion = 'all';
     this.leaderboardSearchQuery = '';
 
@@ -88,66 +73,6 @@ class CustomLobbiesApp {
   getDefaultLobbies() {
     return [
       {
-        id: 'lobby_wd_50',
-        title: '🐕 WARDOGS 50v50 Frontline (Amber Strike Sector)',
-        game: 'WARDOGS',
-        host: 'Vanguard_Marshal',
-        players: 42,
-        max: 50,
-        region: 'NA-East Dedicated Node',
-        map: 'Amber Strike Frontline',
-        draftType: '50v50 Battalion Draft',
-        serverIp: '192.168.1.85:7777',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (42/50)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_cs2_prem',
-        title: 'CS2 128-Tick Premier Scrim #104',
-        game: 'Counter-Strike 2',
-        host: 'S1mple_Pro',
-        players: 8,
-        max: 10,
-        region: 'NA-East (Virginia)',
-        map: 'de_mirage & de_inferno',
-        draftType: 'FACEIT 5v5 Premier',
-        serverIp: '192.168.1.85:27015',
-        tickrate: 128,
-        matchStatus: '🔥 WARMUP (8/10)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_val_rad',
-        title: 'Valorant Radiant / Ascendant 5v5 Scrim',
-        game: 'Valorant',
-        host: 'TenZ_Aim',
-        players: 7,
-        max: 10,
-        region: 'US East (N. Virginia)',
-        map: 'Ascent & Bind',
-        draftType: 'Competitive Custom',
-        serverIp: '192.168.1.85:28015',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (7/10)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_mr_6v6',
-        title: 'Marvel Rivals 6v6 High-MMR Scrim',
-        game: 'Marvel Rivals',
-        host: 'IronFist_Leader',
-        players: 9,
-        max: 12,
-        region: 'NA-East',
-        map: 'Tokyo 2099: Shin-Shibuya',
-        draftType: '6v6 Ranked Draft',
-        serverIp: '192.168.1.85:29015',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (9/12)',
-        isPublic: true
-      },
-      {
         id: 'lobby_wd_33v33v33',
         title: '🐕 WARDOGS Ranked (99 Players to Start)',
         game: 'WARDOGS',
@@ -164,130 +89,56 @@ class CustomLobbiesApp {
         started: false
       },
       {
-        id: 'lobby_rematch_5v5',
-        title: 'REMATCH 5v5 High-Stakes Circuit Match',
-        game: 'REMATCH',
-        host: 'Rematch_God',
-        players: 6,
+        id: 'lobby_robrun_5v5',
+        title: '🏃 Rob Run Competitive Vault Heist #104',
+        game: 'Rob Run',
+        host: 'VaultRunner',
+        players: 7,
         max: 10,
-        region: 'US East (12ms)',
-        map: 'Nexus Arena',
-        draftType: '5v5 Premier BO3',
-        serverIp: '192.168.1.85:7780',
+        region: 'NA-East (Virginia)',
+        map: 'Downtown Vault',
+        draftType: '5v5 Heist Draft',
+        serverIp: '192.168.1.90:7779',
         tickrate: 128,
-        matchStatus: '⚡ DRAFTING (6/10)',
-        isPublic: true
+        matchStatus: '🔥 RECRUITING (7/10)',
+        isPublic: true,
+        started: false
+      },
+      {
+        id: 'lobby_zealot_3v3',
+        title: '🏒 Zealot Hockey 3v3 Ranked Ice Scrim',
+        game: 'Zealot Hockey',
+        host: 'PuckZealot',
+        players: 4,
+        max: 6,
+        region: 'US East',
+        map: 'Zealot Ice Arena',
+        draftType: '3v3 Captain Draft',
+        serverIp: '192.168.1.130:27015',
+        tickrate: 128,
+        matchStatus: '🔥 RECRUITING (4/6)',
+        isPublic: true,
+        started: false
       },
       {
         id: 'lobby_custom_hosted_1',
-        title: '👑 Apex Private Scrim & Snake Draft',
-        game: 'Counter-Strike 2',
+        title: '👑 Private Rob Run Scrim & Snake Draft',
+        game: 'Rob Run',
         host: 'You (Host)',
         players: 1,
         max: 10,
         region: 'NA East',
-        map: 'Captain Pick / Ban Veto',
+        map: 'Neon Subway',
         draftType: 'Snake Draft 1-2-2-1',
         captainMode: 'random',
         isPrivate: true,
         isCustomHosted: true,
         draftPlayerCount: 10,
-        serverIp: '192.168.1.85:27015',
+        serverIp: '192.168.1.90:7780',
         tickrate: 128,
         matchStatus: '🔒 HOSTED PRIVATE (Waiting for Host)',
         started: false,
         isPublic: false
-      },
-      {
-        id: 'lobby_empulse_5v5',
-        title: 'Empulse 5v5 Arena Championship',
-        game: 'Empulse',
-        host: 'Empulse_Overlord',
-        players: 8,
-        max: 10,
-        region: 'US Central',
-        map: 'Empulse Facility Core',
-        draftType: '5v5 Ranked',
-        serverIp: '192.168.1.85:7782',
-        tickrate: 128,
-        matchStatus: '⚡ QUEUING (8/10)',
-        started: false,
-        isPublic: true
-      },
-      {
-        id: 'lobby_slapshot_3v3',
-        title: 'Slapshot 3v3 Arcade Hockey Scrim',
-        game: 'Slapshot: Rebound',
-        host: 'PuckMaster99',
-        players: 5,
-        max: 6,
-        region: 'US East',
-        map: 'Puck Arena Stadium',
-        draftType: '3v3 Ranked Scrim',
-        serverIp: '192.168.1.85:7785',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (5/6)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_cs2_wingman',
-        title: 'CS2 2v2 Wingman Aim Ladder',
-        game: 'Counter-Strike 2',
-        host: 'NiKo_OneTap',
-        players: 3,
-        max: 4,
-        region: 'US Central (Chicago)',
-        map: 'de_vertigo',
-        draftType: '2v2 Wingman',
-        serverIp: '192.168.1.85:27016',
-        tickrate: 128,
-        matchStatus: '⚡ DRAFTING (3/4)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_rl_3v3',
-        title: 'Rocket League 3v3 Grand Champ Scrim',
-        game: 'Rocket League',
-        host: 'AerialKing_RL',
-        players: 4,
-        max: 6,
-        region: 'US East',
-        map: 'DFH Stadium',
-        draftType: '3v3 Competitive',
-        serverIp: '192.168.1.85:7790',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (4/6)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_deadlock_6v6',
-        title: 'Deadlock 6v6 Early Access Playtest Scrim',
-        game: 'Deadlock',
-        host: 'Seven_Main',
-        players: 8,
-        max: 12,
-        region: 'NA-East',
-        map: 'The Cursed City',
-        draftType: '6v6 Lane Draft',
-        serverIp: '192.168.1.85:7795',
-        tickrate: 128,
-        matchStatus: '🔥 RECRUITING (8/12)',
-        isPublic: true
-      },
-      {
-        id: 'lobby_finals_3v3',
-        title: 'The Finals 3v3v3 Ranked Cashout Scrim',
-        game: 'The Finals',
-        host: 'HeavySledge',
-        players: 6,
-        max: 9,
-        region: 'US East',
-        map: 'Monaco 2023',
-        draftType: 'Cashout 3v3v3',
-        serverIp: '192.168.1.85:7800',
-        tickrate: 128,
-        matchStatus: '⚡ DRAFTING (6/9)',
-        isPublic: true
       }
     ];
   }
@@ -464,7 +315,7 @@ class CustomLobbiesApp {
     alert(`🎉 UNLOCKED & EQUIPPED!\n\nYou unlocked "${itemName}" for ${cost} 🪙 CL-Points!\nEquipped to your Gamer Profile Passport.`);
   }
 
-  startQueueFromWidget(game = 'Counter-Strike 2', region = 'NA East', role = 'Any Role') {
+  startQueueFromWidget(game = 'WARDOGS', region = 'NA East', role = 'Any Role') {
     if (this.activeQueue) {
       alert('⚠️ ALREADY IN MATCHMAKING QUEUE!\n\nYour queue search is currently active.');
       return;
@@ -924,7 +775,7 @@ class CustomLobbiesApp {
     } else if (type === 'scorecard') {
       input.value = (input.value ? input.value + '\n\n' : '') + `🏆 [Match Scorecard]: 22K / 11D / 7A • Rating: 1.45 (Victory)`;
     } else if (type === 'hashtag') {
-      const tag = prompt('Enter hashtag to add (e.g. #CS2Scrims, #ValorantRadiant):', '#CustomLobbies #Competitive');
+      const tag = prompt('Enter hashtag to add (e.g. #WARDOGS, #RobRun, #ZealotHockey):', '#CustomLobbies #Competitive');
       if (tag) {
         input.value = (input.value ? input.value + ' ' : '') + tag;
       }
@@ -1029,7 +880,7 @@ class CustomLobbiesApp {
     if (!btnDraftPool) return;
 
     btnDraftPool.addEventListener('click', () => {
-      const selectedGame = this.activeFilter !== 'all' && this.activeFilter !== 'favorites' ? this.activeFilter : 'Counter-Strike 2';
+      const selectedGame = this.activeFilter !== 'all' && this.activeFilter !== 'favorites' ? this.activeFilter : 'WARDOGS';
       const maxCap = window.eloEngine.getGameCapacity(selectedGame);
 
       this.activeQueue = true;
@@ -1192,7 +1043,7 @@ class CustomLobbiesApp {
   // Esports Leagues & Divisions Implementation
   renderLeaguesView() {
     const gameSelect = document.getElementById('leagueGameSelect');
-    const selectedGame = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    const selectedGame = gameSelect ? gameSelect.value : 'WARDOGS';
 
     if (!this.activeLeagueDivision) this.activeLeagueDivision = 'premier';
 
@@ -1307,7 +1158,7 @@ class CustomLobbiesApp {
   // WARDOGS Tactical Arena & Mercenary League Implementation
   renderWardogsView() {
     const gameSelect = document.getElementById('wardogsGameSelect');
-    const selectedGame = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    const selectedGame = gameSelect ? gameSelect.value : 'WARDOGS';
     const container = document.getElementById('wardogsMainContent');
     if (!container) return;
 
@@ -1571,7 +1422,7 @@ class CustomLobbiesApp {
 
     const lobby = (this.lobbies || []).find(l => l.id === lobbyId) || {
       title: 'CS2 128-Tick Premier Scrim #104',
-      game: 'Counter-Strike 2',
+      game: 'WARDOGS',
       map: 'de_inferno',
       region: 'NA-East (Virginia Dedicated Node)',
       team1: ['S1mple_Pro', 'ZywOo_Clutch', 'Niko_CS', 'Dev1ce_AWP', 'B1t_Headshot'],
@@ -1664,7 +1515,7 @@ class CustomLobbiesApp {
 
   // Unified Dedicated Server Launch & Protocol Dispatch Engine
   launchServerProtocol(options = {}) {
-    const defaultGame = this.currentDraftGame || 'Counter-Strike 2';
+    const defaultGame = this.currentDraftGame || 'WARDOGS';
     const game = options.game || defaultGame;
     const serverIp = options.serverIp || (game === 'Helix Game' || game === 'Pacifica' ? '127.0.0.1:7777' : (options.matchCode && options.matchCode.includes('.') ? options.matchCode : '192.168.1.85:27015'));
     const password = options.password || (options.serverIp && options.serverIp.includes('7777') ? 'helix_comp_scrim' : '');
@@ -1770,7 +1621,7 @@ class CustomLobbiesApp {
     const modal = document.getElementById('serverLaunchModal');
     if (!modal) return;
 
-    const gameName = details.game || 'Counter-Strike 2';
+    const gameName = details.game || 'WARDOGS';
     const serverIp = details.serverIp || '192.168.1.85:27015';
     const mapName = details.map || 'Competitive';
     const consoleCmd = details.consoleCmd || `connect ${serverIp}`;
@@ -1779,7 +1630,8 @@ class CustomLobbiesApp {
     if (iconEl) {
       if (gameName.includes('CS') || gameName.includes('Counter')) iconEl.textContent = '🎯';
       else if (gameName.includes('WARDOGS')) iconEl.textContent = '🐕';
-      else if (gameName.includes('Slapshot')) iconEl.textContent = '🏒';
+      else if (gameName.includes('Zealot')) iconEl.textContent = '🏒';
+      else if (gameName.includes('Rob Run')) iconEl.textContent = '🏃';
       else if (gameName.includes('Helix') || gameName.includes('Pacifica')) iconEl.textContent = '🌀';
       else iconEl.textContent = '🚀';
     }
@@ -2132,7 +1984,7 @@ class CustomLobbiesApp {
       window.leaguesEngine.saveRulesPreset({
         name,
         description: 'Custom saved user ruleset',
-        game: 'Counter-Strike 2',
+        game: 'WARDOGS',
         map: 'de_inferno',
         draftType: 'Competitive 5v5',
         maxSlots: 10
@@ -2583,7 +2435,7 @@ class CustomLobbiesApp {
             focus: 'Competitive Scrims',
             synergy: '100% (Role-Balanced)',
             captain: 'Sean',
-            game: 'Counter-Strike 2',
+            game: 'WARDOGS',
             size: 5,
             members: ['Sean (👑 IGL)', 'Ghost_Dog_99 (🎯 Entry)', 'Sargeant_Iron (🛡️ Anchor)', 'Valkyrie_Merc (🔭 AWPer)', 'Shadow_K9 (⚡ Flex)'],
             record: '12W - 2L',
@@ -3252,7 +3104,7 @@ class CustomLobbiesApp {
 
   startMatchmakingQueue() {
     const gameSelect = document.getElementById('mmGameSelect');
-    const game = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    const game = gameSelect ? gameSelect.value : 'WARDOGS';
     const modeSelect = document.getElementById('mmModeSelect');
     const mode = modeSelect ? modeSelect.value : '5v5 Premier Scrim';
     const regionSelect = document.getElementById('mmRegionSelect');
@@ -3283,7 +3135,7 @@ class CustomLobbiesApp {
     const modeSelect = document.getElementById('mmModeSelect');
     if (!modeSelect) return;
 
-    if (gameName === 'Slapshot: Rebound' || gameName === 'Rocket League') {
+    if (gameName === 'Zealot Hockey') {
       modeSelect.value = '3v3 Arcade Hockey';
     } else {
       modeSelect.value = '5v5 Premier Scrim';
@@ -3312,7 +3164,7 @@ class CustomLobbiesApp {
   }
 
   confirmVetoAndLaunchMatch() {
-    const maps = window.eloEngine.mapPools[this.currentDraftGame] || window.eloEngine.mapPools['Counter-Strike 2'];
+    const maps = window.eloEngine.mapPools[this.currentDraftGame] || window.eloEngine.mapPools['WARDOGS'];
     const remaining = maps.filter(m => !this.bannedMaps.has(m));
 
     let finalMap = this.selectedMatchMap;
@@ -3323,10 +3175,10 @@ class CustomLobbiesApp {
 
     this.closeMapVetoModal();
     if (finalMap) {
-      const game = this.currentDraftGame || 'Counter-Strike 2';
+      const game = this.currentDraftGame || 'WARDOGS';
       const defaultIp = (game === 'Helix Game' || game === 'Pacifica') ? '127.0.0.1:7777' : '192.168.1.85:27015';
 
-      if (game === 'Counter-Strike 2') {
+      if (game === 'WARDOGS') {
         const mapPicker = this.vetoTurn;
         const loser = mapPicker === 'Team Alpha' ? 'Team Bravo' : 'Team Alpha';
 
@@ -3334,7 +3186,7 @@ class CustomLobbiesApp {
         
         this.cs2MatchCode = (code && code.trim()) ? code.trim() : defaultIp;
         this.currentMatchServerIp = this.cs2MatchCode;
-        this.currentMatchRoomTitle = `Counter-Strike 2 • Premier Scrim (${finalMap})`;
+        this.currentMatchRoomTitle = `${this.currentDraftGame || 'WARDOGS'} • Ranked Scrim (${finalMap})`;
         this.triggerMatchFoundModal(this.currentMatchRoomTitle);
       } else {
         this.cs2MatchCode = defaultIp;
@@ -3614,40 +3466,10 @@ class CustomLobbiesApp {
   getDefaultFrontpageServers() {
     return [
       {
-        id: 'srv-cs2-premier-public',
-        name: '🎯 CS2 128-Tick Premier Server Node',
-        game: 'Counter-Strike 2',
-        serverIp: '192.168.1.85:27015',
-        region: 'NA East',
-        isInviteOnly: false,
-        passcode: '',
-        tickrate: '128.0 Hz (Premier)',
-        players: 8,
-        max: 10,
-        host: 'CustomLobbies Official',
-        badge: '⭐ Premier Node',
-        description: '128-tick sub-tick equalized Premier scrim node. Ring 0 Guardian AC active.'
-      },
-      {
-        id: 'srv-cs2-cloud9-invite',
-        name: '🔒 Cloud9 Pro Scrim Academy',
-        game: 'Counter-Strike 2',
-        serverIp: '192.168.1.88:27015',
-        region: 'NA East',
-        isInviteOnly: true,
-        passcode: 'c9scrim',
-        tickrate: '128.0 Hz (Premier)',
-        players: 9,
-        max: 10,
-        host: 'C9_Manager',
-        badge: '🔒 Invite Only',
-        description: 'Private team academy scrim. Requires verified team invite passcode.'
-      },
-      {
         id: 'srv-wardogs-public',
         name: '🐕 WARDOGS Tri-Faction 99-Player War Node',
         game: 'WARDOGS',
-        serverIp: '192.168.1.99:27015',
+        serverIp: '192.168.1.99:7778',
         region: 'NA East',
         isInviteOnly: false,
         passcode: '',
@@ -3659,10 +3481,40 @@ class CustomLobbiesApp {
         description: 'Sector 33 - Quantum Citadel. High capacity 99-player persistent warfare.'
       },
       {
+        id: 'srv-robrun-public',
+        name: '🏃 Rob Run Competitive Vault Server Node',
+        game: 'Rob Run',
+        serverIp: '192.168.1.90:7779',
+        region: 'NA East',
+        isInviteOnly: false,
+        passcode: '',
+        tickrate: '128.0 Hz (Premier)',
+        players: 8,
+        max: 10,
+        host: 'VaultRunner',
+        badge: '⭐ Premier Node',
+        description: '128-tick Rob Run competitive heist and tournament node.'
+      },
+      {
+        id: 'srv-zealot-public',
+        name: '🏒 Zealot Hockey 3v3 Ice Arena',
+        game: 'Zealot Hockey',
+        serverIp: '192.168.1.130:27015',
+        region: 'NA West',
+        isInviteOnly: false,
+        passcode: '',
+        tickrate: '128.0 Hz (Premier)',
+        players: 5,
+        max: 6,
+        host: 'PuckZealot',
+        badge: '🏒 Quick Arena',
+        description: 'Low-latency 3v3 ranked Zealot Hockey scrim arena.'
+      },
+      {
         id: 'srv-wardogs-vanguard-invite',
         name: '🔒 Vanguard Special Ops [33v33v33]',
         game: 'WARDOGS',
-        serverIp: '192.168.1.100:27015',
+        serverIp: '192.168.1.100:7778',
         region: 'EU Central',
         isInviteOnly: true,
         passcode: 'vanguard99',
@@ -3672,51 +3524,6 @@ class CustomLobbiesApp {
         host: 'Vanguard_HighCommand',
         badge: '🔒 Closed Scrim',
         description: 'Closed ranked trial for tier-1 battalions. Passcode required for deployment.'
-      },
-      {
-        id: 'srv-helix-pacifica-public',
-        name: '🌀 Pacifica World Sandbox & Clandestine Ops',
-        game: 'Helix Game',
-        serverIp: '127.0.0.1:7777',
-        region: 'Helix Local',
-        isInviteOnly: false,
-        passcode: '',
-        tickrate: '128.0 Hz (Premier)',
-        players: 14,
-        max: 32,
-        host: 'Hypersonic Architect',
-        badge: '🌀 Local Node',
-        description: 'Unreal Engine 5 Pacifica physics, in-house drug synthesis and heist world.'
-      },
-      {
-        id: 'srv-slapshot-public',
-        name: '🏒 Slapshot: Rebound 3v3 Puck Arena',
-        game: 'Slapshot: Rebound',
-        serverIp: '192.168.1.130:27015',
-        region: 'NA West',
-        isInviteOnly: false,
-        passcode: '',
-        tickrate: '128.0 Hz (Premier)',
-        players: 5,
-        max: 6,
-        host: 'PuckMaster99',
-        badge: '🏒 Quick Arena',
-        description: 'Low-latency 3v3 ranked hockey scrim arena.'
-      },
-      {
-        id: 'srv-rematch-titans-invite',
-        name: '🔒 Cyber Titans Elite 5v5 Node',
-        game: 'REMATCH',
-        serverIp: '192.168.1.110:27015',
-        region: 'NA East',
-        isInviteOnly: true,
-        passcode: 'titans',
-        tickrate: '128.0 Hz (Premier)',
-        players: 7,
-        max: 10,
-        host: 'TitanCaptain',
-        badge: '🔒 Invite Only',
-        description: 'Exclusive 5v5 scrim node for Cyber Titans roster and verified scrim partners.'
       }
     ];
   }
@@ -3816,7 +3623,7 @@ class CustomLobbiesApp {
     const descInput = document.getElementById('applyServerDescInput');
 
     const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Community Dedicated Node';
-    const game = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    const game = gameSelect ? gameSelect.value : 'WARDOGS';
     const ip = ipInput && ipInput.value.trim() ? ipInput.value.trim() : '192.168.1.85:27015';
     const region = regionSelect ? regionSelect.value : 'NA East';
     const isInviteOnly = accessInviteRadio ? accessInviteRadio.checked : false;
@@ -4284,7 +4091,7 @@ class CustomLobbiesApp {
     const username = usernameInput ? usernameInput.value.trim() : '';
     const email = emailInput ? emailInput.value.trim() : '';
     const password = passwordInput ? passwordInput.value : '';
-    const primaryGame = primaryGameSelect ? primaryGameSelect.value : 'Counter-Strike 2';
+    const primaryGame = primaryGameSelect ? primaryGameSelect.value : 'WARDOGS';
 
     if (!username || !email || !password) {
       alert("Please fill in all registration fields.");
@@ -4848,14 +4655,14 @@ class CustomLobbiesApp {
     );
 
     let chosenLobby = null;
-    let chosenGame = 'Counter-Strike 2';
+    let chosenGame = 'WARDOGS';
 
     if (activePublicLobbies.length > 0) {
       const randIdx = Math.floor(Math.random() * activePublicLobbies.length);
       chosenLobby = activePublicLobbies[randIdx];
       chosenGame = chosenLobby.game;
     } else {
-      const pool = ['WARDOGS', 'Counter-Strike 2', 'Valorant', 'Marvel Rivals', 'Empulse', 'REMATCH', 'Slapshot: Rebound', 'Rocket League', 'Deadlock', 'The Finals'];
+      const pool = ['WARDOGS', 'Rob Run', 'Zealot Hockey'];
       chosenGame = pool[Math.floor(Math.random() * pool.length)];
     }
 
@@ -5244,7 +5051,7 @@ class CustomLobbiesApp {
     }).join('');
   }
 
-  getDraftPoolForGame(gameTitle = 'Counter-Strike 2', targetCapacity = 10) {
+  getDraftPoolForGame(gameTitle = 'WARDOGS', targetCapacity = 10) {
     const defaultRosters = {
       'WARDOGS': [
         { name: 'Marshal_Vanguard', elo: 2680, role: 'Fireteam Commander', commendations: { leadership: 28, friendly: 19, clutch: 24, teacher: 15 } },
@@ -5256,130 +5063,34 @@ class CustomLobbiesApp {
         { name: 'Phantom_Sniper', elo: 2380, role: 'Marksman', commendations: { leadership: 14, friendly: 12, clutch: 28, teacher: 8 } },
         { name: 'Shadow_Operative', elo: 2340, role: 'Infiltrator', commendations: { leadership: 17, friendly: 16, clutch: 21, teacher: 10 } },
         { name: 'Titan_Shield', elo: 2310, role: 'Juggernaut Frontline', commendations: { leadership: 19, friendly: 22, clutch: 19, teacher: 14 } },
-        { name: 'Cobalt_Ranger', elo: 2280, role: 'Flank Specialist', commendations: { leadership: 13, friendly: 17, clutch: 18, teacher: 7 } },
-        { name: 'Vector_Gunner', elo: 2240, role: 'Auto-Cannonner', commendations: { leadership: 12, friendly: 15, clutch: 17, teacher: 6 } },
-        { name: 'Storm_Raider', elo: 2210, role: 'CQB Operative', commendations: { leadership: 14, friendly: 13, clutch: 16, teacher: 8 } },
-        { name: 'Sentinel_Guard', elo: 2180, role: 'Defensive Tactician', commendations: { leadership: 16, friendly: 24, clutch: 15, teacher: 13 } },
-        { name: 'Phoenix_Slayer', elo: 2140, role: 'Assault Wing', commendations: { leadership: 11, friendly: 14, clutch: 19, teacher: 5 } }
+        { name: 'Cobalt_Ranger', elo: 2280, role: 'Flank Specialist', commendations: { leadership: 13, friendly: 17, clutch: 18, teacher: 7 } }
       ],
-      'Counter-Strike 2': [
-        { name: 'S1mple_Fragger', elo: 2650, role: 'AWPer / Sniper', commendations: { leadership: 26, friendly: 18, clutch: 35, teacher: 12 } },
-        { name: 'ZywOo_Master', elo: 2620, role: 'Entry Fragger', commendations: { leadership: 24, friendly: 28, clutch: 31, teacher: 15 } },
-        { name: 'NiKo_OneTap', elo: 2590, role: 'Rifler', commendations: { leadership: 21, friendly: 16, clutch: 29, teacher: 10 } },
-        { name: 'm0NESY_God', elo: 2640, role: 'AWPer / Sniper', commendations: { leadership: 19, friendly: 22, clutch: 33, teacher: 8 } },
-        { name: 'Ropz_Lurker', elo: 2590, role: 'Lurker / Anchor', commendations: { leadership: 20, friendly: 25, clutch: 30, teacher: 14 } },
-        { name: 'B1t_Headshot', elo: 2480, role: 'Flex Specialist', commendations: { leadership: 15, friendly: 19, clutch: 24, teacher: 9 } },
-        { name: 'Dev1ce_Tactician', elo: 2510, role: 'Support', commendations: { leadership: 25, friendly: 27, clutch: 26, teacher: 20 } },
-        { name: 'Rain_EntryGod', elo: 2420, role: 'Entry Fragger', commendations: { leadership: 17, friendly: 21, clutch: 23, teacher: 11 } },
-        { name: 'Broky_Clutcher', elo: 2550, role: 'AWPer', commendations: { leadership: 18, friendly: 20, clutch: 32, teacher: 10 } },
-        { name: 'Karrigan_IGL', elo: 2450, role: 'In-Game Leader', commendations: { leadership: 35, friendly: 30, clutch: 20, teacher: 25 } }
+      'Rob Run': [
+        { name: 'VaultRunner', elo: 2650, role: 'Vault Breacher', commendations: { leadership: 26, friendly: 18, clutch: 35, teacher: 12 } },
+        { name: 'DashKing', elo: 2620, role: 'Speed Runner', commendations: { leadership: 24, friendly: 28, clutch: 31, teacher: 15 } },
+        { name: 'HeistMaster', elo: 2590, role: 'Mastermind / IGL', commendations: { leadership: 30, friendly: 16, clutch: 29, teacher: 14 } },
+        { name: 'NeonEscape', elo: 2540, role: 'Getaway Driver', commendations: { leadership: 19, friendly: 22, clutch: 33, teacher: 8 } },
+        { name: 'ShadowVault', elo: 2510, role: 'Stealth Hacker', commendations: { leadership: 20, friendly: 25, clutch: 30, teacher: 14 } },
+        { name: 'LaserDodge', elo: 2480, role: 'Agility Flex', commendations: { leadership: 15, friendly: 19, clutch: 24, teacher: 9 } },
+        { name: 'SafeCracker', elo: 2450, role: 'Support Tech', commendations: { leadership: 25, friendly: 27, clutch: 26, teacher: 20 } },
+        { name: 'RooftopSniper', elo: 2420, role: 'Overwatch', commendations: { leadership: 17, friendly: 21, clutch: 23, teacher: 11 } },
+        { name: 'BankBuster', elo: 2390, role: 'Heavy Carry', commendations: { leadership: 18, friendly: 20, clutch: 32, teacher: 10 } },
+        { name: 'SubwayGhost', elo: 2360, role: 'Scout', commendations: { leadership: 22, friendly: 30, clutch: 20, teacher: 15 } }
       ],
-      'Valorant': [
-        { name: 'TenZ_Duelist', elo: 2680, role: 'Duelist / Jett', commendations: { leadership: 22, friendly: 28, clutch: 34, teacher: 16 } },
-        { name: 'Boaster_IGL', elo: 2520, role: 'Controller / IGL', commendations: { leadership: 36, friendly: 35, clutch: 20, teacher: 28 } },
-        { name: 'Chronicle_Flex', elo: 2590, role: 'Initiator', commendations: { leadership: 24, friendly: 21, clutch: 28, teacher: 14 } },
-        { name: 'Aspas_Entry', elo: 2660, role: 'Duelist', commendations: { leadership: 20, friendly: 18, clutch: 32, teacher: 10 } },
-        { name: 'Derke_Op', elo: 2580, role: 'Sentinel / Op', commendations: { leadership: 19, friendly: 22, clutch: 27, teacher: 12 } },
-        { name: 'Boostio_Vanguard', elo: 2470, role: 'In-Game Leader', commendations: { leadership: 30, friendly: 25, clutch: 22, teacher: 20 } },
-        { name: 'Less_Anchor', elo: 2540, role: 'Sentinel Anchor', commendations: { leadership: 18, friendly: 19, clutch: 29, teacher: 11 } },
-        { name: 'demon1_Precision', elo: 2610, role: 'Duelist / Op', commendations: { leadership: 17, friendly: 16, clutch: 31, teacher: 8 } },
-        { name: 'cauanzin_Initiator', elo: 2460, role: 'Initiator', commendations: { leadership: 16, friendly: 24, clutch: 21, teacher: 13 } },
-        { name: 'Alfajer_Clutch', elo: 2550, role: 'Sentinel / Flex', commendations: { leadership: 18, friendly: 23, clutch: 30, teacher: 12 } }
-      ],
-      'Marvel Rivals': [
-        { name: 'IronMan_Overclock', elo: 2610, role: 'Vanguard Specialist', commendations: { leadership: 27, friendly: 22, clutch: 26, teacher: 18 } },
-        { name: 'Magneto_Shield', elo: 2580, role: 'Vanguard Anchor', commendations: { leadership: 25, friendly: 19, clutch: 24, teacher: 16 } },
-        { name: 'SpiderMan_Web', elo: 2550, role: 'Duelist Dive', commendations: { leadership: 19, friendly: 30, clutch: 30, teacher: 14 } },
-        { name: 'LunaSnow_Freeze', elo: 2530, role: 'Strategist Support', commendations: { leadership: 21, friendly: 33, clutch: 22, teacher: 20 } },
-        { name: 'Hela_Executioner', elo: 2500, role: 'Duelist Marksman', commendations: { leadership: 16, friendly: 15, clutch: 28, teacher: 9 } },
-        { name: 'Venom_Symbiote', elo: 2480, role: 'Vanguard Dive', commendations: { leadership: 18, friendly: 21, clutch: 25, teacher: 11 } },
-        { name: 'Rocket_Blaster', elo: 2460, role: 'Strategist Tactician', commendations: { leadership: 24, friendly: 20, clutch: 23, teacher: 17 } },
-        { name: 'Punisher_Gunfire', elo: 2430, role: 'Duelist Hitscan', commendations: { leadership: 15, friendly: 17, clutch: 26, teacher: 8 } },
-        { name: 'Storm_Tempest', elo: 2410, role: 'Duelist Controller', commendations: { leadership: 22, friendly: 25, clutch: 21, teacher: 15 } },
-        { name: 'Jeff_Landshark', elo: 2390, role: 'Strategist Flex', commendations: { leadership: 14, friendly: 35, clutch: 19, teacher: 12 } },
-        { name: 'Loki_Trickster', elo: 2370, role: 'Strategist', commendations: { leadership: 20, friendly: 18, clutch: 24, teacher: 13 } },
-        { name: 'Hulk_Smash', elo: 2350, role: 'Vanguard Brawler', commendations: { leadership: 17, friendly: 22, clutch: 22, teacher: 10 } }
-      ],
-      'Rocket League': [
-        { name: 'Zen_Aerial', elo: 2650, role: 'Striker / First Man', commendations: { leadership: 25, friendly: 24, clutch: 35, teacher: 16 } },
-        { name: 'Vatira_Goalie', elo: 2610, role: 'Third Man / Goalie', commendations: { leadership: 28, friendly: 20, clutch: 31, teacher: 15 } },
-        { name: 'Monkey_M00n', elo: 2590, role: 'Midfield Maestro', commendations: { leadership: 31, friendly: 22, clutch: 29, teacher: 18 } },
-        { name: 'BeastMode_AirDribble', elo: 2560, role: 'Striker', commendations: { leadership: 19, friendly: 23, clutch: 28, teacher: 12 } },
-        { name: 'Firstkiller_Speed', elo: 2540, role: 'Disruptor / Flank', commendations: { leadership: 18, friendly: 19, clutch: 27, teacher: 10 } },
-        { name: 'Daniel_Shadow', elo: 2520, role: 'Defensive Anchor', commendations: { leadership: 20, friendly: 26, clutch: 26, teacher: 14 } }
-      ],
-      'Slapshot: Rebound': [
-        { name: 'Puck_Wizard', elo: 2580, role: 'Center Playmaker', commendations: { leadership: 26, friendly: 25, clutch: 32, teacher: 16 } },
+      'Zealot Hockey': [
+        { name: 'PuckZealot', elo: 2580, role: 'Center Playmaker', commendations: { leadership: 26, friendly: 25, clutch: 32, teacher: 16 } },
         { name: 'Ice_Baron', elo: 2540, role: 'Defense Anchor', commendations: { leadership: 24, friendly: 21, clutch: 28, teacher: 14 } },
-        { name: 'Snipe_Master', elo: 2510, role: 'Right Wing Fragger', commendations: { leadership: 18, friendly: 22, clutch: 29, teacher: 11 } },
-        { name: 'Stick_Handler', elo: 2480, role: 'Left Wing Agility', commendations: { leadership: 19, friendly: 26, clutch: 25, teacher: 13 } },
-        { name: 'Goalie_Wall', elo: 2460, role: 'Goaltender', commendations: { leadership: 22, friendly: 30, clutch: 27, teacher: 18 } },
-        { name: 'Rebound_King', elo: 2420, role: 'Enforcer / Defense', commendations: { leadership: 17, friendly: 20, clutch: 24, teacher: 10 } }
-      ],
-      'Deadlock': [
-        { name: 'Abrams_Brawler', elo: 2590, role: 'Frontline Bruiser', commendations: { leadership: 25, friendly: 22, clutch: 28, teacher: 14 } },
-        { name: 'Vindicta_Sniper', elo: 2560, role: 'Long Range Carry', commendations: { leadership: 18, friendly: 19, clutch: 31, teacher: 11 } },
-        { name: 'Infernus_Ignite', elo: 2530, role: 'Burn Specialist', commendations: { leadership: 20, friendly: 21, clutch: 26, teacher: 12 } },
-        { name: 'LadyGeist_Vamp', elo: 2510, role: 'Midlane Control', commendations: { leadership: 22, friendly: 20, clutch: 27, teacher: 15 } },
-        { name: 'Seven_Volt', elo: 2480, role: 'Lightning Hypercarry', commendations: { leadership: 19, friendly: 24, clutch: 25, teacher: 13 } },
-        { name: 'Dynamo_BlackHole', elo: 2450, role: 'Support Initiator', commendations: { leadership: 27, friendly: 31, clutch: 23, teacher: 21 } },
-        { name: 'Shiv_Dagger', elo: 2430, role: 'Assassin Executioner', commendations: { leadership: 16, friendly: 18, clutch: 29, teacher: 9 } },
-        { name: 'Wraith_Cards', elo: 2400, role: 'DPS Carry', commendations: { leadership: 17, friendly: 22, clutch: 24, teacher: 10 } },
-        { name: 'Warden_Enforcer', elo: 2380, role: 'Crowd Control Tank', commendations: { leadership: 24, friendly: 23, clutch: 22, teacher: 16 } },
-        { name: 'Paradox_Carbine', elo: 2360, role: 'Swap Specialist', commendations: { leadership: 21, friendly: 20, clutch: 21, teacher: 14 } },
-        { name: 'Pocket_Suitcase', elo: 2340, role: 'Elusive Flex', commendations: { leadership: 15, friendly: 25, clutch: 20, teacher: 12 } },
-        { name: 'McGinnis_Turrets', elo: 2320, role: 'Lane Pusher / Siege', commendations: { leadership: 18, friendly: 27, clutch: 19, teacher: 15 } }
-      ],
-      'The Finals': [
-        { name: 'Heavy_Sledge', elo: 2540, role: 'Heavy Demolition', commendations: { leadership: 24, friendly: 21, clutch: 28, teacher: 14 } },
-        { name: 'Light_Dash', elo: 2510, role: 'Light Assassin', commendations: { leadership: 19, friendly: 22, clutch: 31, teacher: 11 } },
-        { name: 'Medium_HealBeam', elo: 2480, role: 'Medium Support', commendations: { leadership: 28, friendly: 34, clutch: 24, teacher: 22 } },
-        { name: 'Heavy_MeshShield', elo: 2450, role: 'Heavy Anchor', commendations: { leadership: 22, friendly: 25, clutch: 23, teacher: 16 } },
-        { name: 'Medium_Turret', elo: 2420, role: 'Medium Tactician', commendations: { leadership: 21, friendly: 24, clutch: 22, teacher: 15 } },
-        { name: 'Light_Cloak', elo: 2390, role: 'Light Flanker', commendations: { leadership: 17, friendly: 18, clutch: 27, teacher: 9 } }
-      ],
-      'Empulse': [
-        { name: 'Neon_Glitch', elo: 2580, role: 'Railgun Striker', commendations: { leadership: 25, friendly: 22, clutch: 30, teacher: 15 } },
-        { name: 'Cyber_Viper', elo: 2540, role: 'EMP Infiltrator', commendations: { leadership: 22, friendly: 20, clutch: 27, teacher: 13 } },
-        { name: 'Pulse_Titan', elo: 2510, role: 'Heavy Overcharge', commendations: { leadership: 24, friendly: 23, clutch: 25, teacher: 16 } },
-        { name: 'Zero_Latency', elo: 2470, role: 'Speedrun Flex', commendations: { leadership: 18, friendly: 25, clutch: 26, teacher: 12 } },
-        { name: 'Matrix_Ghost', elo: 2440, role: 'Tactical Hacker', commendations: { leadership: 20, friendly: 21, clutch: 23, teacher: 14 } },
-        { name: 'Kinetic_Volt', elo: 2410, role: 'Railgun Specialist', commendations: { leadership: 17, friendly: 19, clutch: 24, teacher: 10 } },
-        { name: 'Overclock_Unit', elo: 2380, role: 'Defense Core', commendations: { leadership: 19, friendly: 24, clutch: 21, teacher: 15 } },
-        { name: 'Hyper_Striker', elo: 2350, role: 'Rapid Assault', commendations: { leadership: 16, friendly: 20, clutch: 22, teacher: 9 } },
-        { name: 'Echo_Phase', elo: 2320, role: 'Recon Anchor', commendations: { leadership: 18, friendly: 22, clutch: 20, teacher: 11 } },
-        { name: 'Nexus_Prime', elo: 2290, role: 'Vanguard Leader', commendations: { leadership: 29, friendly: 28, clutch: 19, teacher: 22 } }
-      ],
-      'Arkheron': [
-        { name: 'Archon_Prime', elo: 2610, role: 'Oblivion Vanguard', commendations: { leadership: 28, friendly: 22, clutch: 31, teacher: 18 } },
-        { name: 'Void_Gladiator', elo: 2560, role: 'Core Breacher', commendations: { leadership: 23, friendly: 20, clutch: 28, teacher: 14 } },
-        { name: 'Quantum_Spectre', elo: 2520, role: 'Phase Assassin', commendations: { leadership: 19, friendly: 19, clutch: 30, teacher: 11 } },
-        { name: 'Chrono_Sentinel', elo: 2480, role: 'Time Controller', commendations: { leadership: 26, friendly: 25, clutch: 24, teacher: 19 } },
-        { name: 'Nebula_Warrior', elo: 2440, role: 'Heavy Enforcer', commendations: { leadership: 21, friendly: 22, clutch: 25, teacher: 13 } },
-        { name: 'Eclipse_Marksman', elo: 2410, role: 'Quantum Sniper', commendations: { leadership: 18, friendly: 18, clutch: 27, teacher: 10 } },
-        { name: 'Celestial_Shield', elo: 2380, role: 'Defensive Bulwark', commendations: { leadership: 24, friendly: 29, clutch: 22, teacher: 17 } },
-        { name: 'Astral_Striker', elo: 2350, role: 'Melee Berserker', commendations: { leadership: 17, friendly: 21, clutch: 23, teacher: 9 } },
-        { name: 'Solaris_Paladin', elo: 2310, role: 'Core Support', commendations: { leadership: 22, friendly: 32, clutch: 20, teacher: 20 } },
-        { name: 'Abyssal_Hunter', elo: 2280, role: 'Void Hunter', commendations: { leadership: 16, friendly: 19, clutch: 24, teacher: 8 } }
-      ],
-      'REMATCH': [
-        { name: 'Rematch_King', elo: 2620, role: 'Flex Champion', commendations: { leadership: 27, friendly: 24, clutch: 32, teacher: 17 } },
-        { name: 'Nitro_Drifter', elo: 2570, role: 'Speed Fragger', commendations: { leadership: 21, friendly: 22, clutch: 29, teacher: 13 } },
-        { name: 'Apex_Viper', elo: 2530, role: 'Lurker / Anchor', commendations: { leadership: 23, friendly: 20, clutch: 27, teacher: 15 } },
-        { name: 'SubZero_Clutch', elo: 2490, role: 'Tactical Support', commendations: { leadership: 19, friendly: 26, clutch: 30, teacher: 14 } },
-        { name: 'Cyber_Knight', elo: 2450, role: 'Frontline Assault', commendations: { leadership: 25, friendly: 25, clutch: 23, teacher: 18 } },
-        { name: 'Pulse_Cannon', elo: 2410, role: 'Heavy Gunner', commendations: { leadership: 17, friendly: 18, clutch: 24, teacher: 10 } },
-        { name: 'Shadow_Strike', elo: 2380, role: 'Flank Breacher', commendations: { leadership: 18, friendly: 21, clutch: 25, teacher: 11 } },
-        { name: 'Laser_Vision', elo: 2340, role: 'Sniper Marksman', commendations: { leadership: 16, friendly: 17, clutch: 28, teacher: 8 } },
-        { name: 'Quantum_Leap', elo: 2310, role: 'Mobility Flex', commendations: { leadership: 20, friendly: 23, clutch: 21, teacher: 12 } },
-        { name: 'Iron_Core', elo: 2270, role: 'Defensive Anchor', commendations: { leadership: 22, friendly: 27, clutch: 20, teacher: 16 } }
+        { name: 'Snipe_Master', elo: 2510, role: 'Right Wing', commendations: { leadership: 18, friendly: 22, clutch: 29, teacher: 11 } },
+        { name: 'Stick_Handler', elo: 2480, role: 'Left Wing', commendations: { leadership: 19, friendly: 26, clutch: 25, teacher: 13 } },
+        { name: 'GlacierGoalie', elo: 2460, role: 'Goaltender', commendations: { leadership: 22, friendly: 30, clutch: 27, teacher: 18 } },
+        { name: 'Zealot_Enforcer', elo: 2420, role: 'Enforcer / Defense', commendations: { leadership: 17, friendly: 20, clutch: 24, teacher: 10 } }
       ]
     };
 
     let matchedKey = Object.keys(defaultRosters).find(k => 
       gameTitle.toLowerCase().includes(k.toLowerCase()) || k.toLowerCase().includes(gameTitle.toLowerCase())
     );
-    let baseList = matchedKey ? defaultRosters[matchedKey].map(p => ({ ...p })) : defaultRosters['Counter-Strike 2'].map(p => ({ ...p }));
+    let baseList = matchedKey ? defaultRosters[matchedKey].map(p => ({ ...p })) : defaultRosters['WARDOGS'].map(p => ({ ...p }));
 
     // If active lobby has members, incorporate them
     const activeLobby = Array.isArray(this.lobbies) ? this.lobbies.find(l => l.title === this.currentDraftLobby) : null;
@@ -5428,7 +5139,7 @@ class CustomLobbiesApp {
       window.widgetBuilderEngine.playSoundEffect('lobby_start');
     }
     this.currentDraftLobby = lobbyTitle;
-    this.currentDraftGame = gameTitle || 'Counter-Strike 2';
+    this.currentDraftGame = gameTitle || 'WARDOGS';
     this.currentDraftLobbyObj = lobbyObj;
     this.captainSelectionMode = (lobbyObj && lobbyObj.captainMode) ? lobbyObj.captainMode : 'random';
     this.draftExplicitCap1 = (lobbyObj && lobbyObj.explicitCap1) ? lobbyObj.explicitCap1 : null;
@@ -5890,17 +5601,9 @@ class CustomLobbiesApp {
     if (!container) return;
 
     const gamesList = [
-      'Counter-Strike 2',
-      'REMATCH',
-      'Arkheron',
-      'Valorant',
-      'Marvel Rivals',
-      'Deadlock',
-      'The Finals',
-      'Slapshot: Rebound',
-      'Rocket League',
-      'Dota 2',
-      'Rainbow Six Siege'
+      'WARDOGS',
+      'Rob Run',
+      'Zealot Hockey'
     ];
 
     container.innerHTML = gamesList.map(g => {
@@ -5925,7 +5628,7 @@ class CustomLobbiesApp {
     const tbody = document.getElementById('leaderboardTableBody');
     if (!tbody) return;
 
-    const targetGame = this.selectedLeaderboardGame === 'all' ? 'Counter-Strike 2' : this.selectedLeaderboardGame;
+    const targetGame = this.selectedLeaderboardGame === 'all' ? 'WARDOGS' : this.selectedLeaderboardGame;
 
     let players = this.leaderboardData.map(p => {
       const gStats = (p.games && p.games[targetGame]) || { elo: 1500, wins: 20, losses: 15, winRate: 57.1, kd: '1.20', mvp: 5 };
@@ -6196,7 +5899,7 @@ class CustomLobbiesApp {
     modal.classList.add('active');
   }
 
-  triggerMatchFoundModal(serverName = 'Counter-Strike 2 • 5v5 Premier Scrim (de_mirage)') {
+  triggerMatchFoundModal(serverName = 'WARDOGS • 33v33v33 Ranked (Sector 4 Outpost)') {
     const modal = document.getElementById('matchFoundModal');
     if (!modal) return;
 
@@ -6235,7 +5938,7 @@ class CustomLobbiesApp {
       const modal = document.getElementById('matchFoundModal');
       if (modal) modal.classList.remove('active');
       
-      const game = this.currentDraftGame || 'Counter-Strike 2';
+      const game = this.currentDraftGame || 'WARDOGS';
       const serverIp = this.currentMatchServerIp || this.cs2MatchCode || (game === 'Helix Game' || game === 'Pacifica' ? '127.0.0.1:7777' : '192.168.1.85:27015');
 
       this.launchServerProtocol({
@@ -6875,7 +6578,7 @@ class CustomLobbiesApp {
       this.rollRandomCaptains(this.currentEditingLobbyId, true);
     } else if (mode === 'highest_mmr') {
       const lobby = this.lobbies.find(l => String(l.id) === String(this.currentEditingLobbyId));
-      const game = lobby ? lobby.game : 'Counter-Strike 2';
+      const game = lobby ? lobby.game : 'WARDOGS';
       const pool = this.getDraftPoolForGame(game, 10);
       const sorted = [...pool].sort((a,b) => (b.elo||0) - (a.elo||0));
       this._tempHostCaptains = {
@@ -6889,7 +6592,7 @@ class CustomLobbiesApp {
   rollRandomCaptains(lobbyId = null, showToast = true) {
     const targetId = lobbyId || this.currentEditingLobbyId;
     const lobby = this.lobbies.find(l => String(l.id) === String(targetId));
-    const game = lobby ? lobby.game : 'Counter-Strike 2';
+    const game = lobby ? lobby.game : 'WARDOGS';
     const pool = this.getDraftPoolForGame(game, 10);
     const shuffled = [...pool].sort(() => Math.random() - 0.5);
     const cap1 = shuffled[0] ? shuffled[0].name : 'Captain Alpha';
@@ -7049,7 +6752,7 @@ class CustomLobbiesApp {
 
     const content = input.value.trim();
     const gameSelect = document.getElementById('pulsePostGameSelect');
-    const game = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    const game = gameSelect ? gameSelect.value : 'WARDOGS';
 
     const newPost = {
       id: 'pulse_' + Date.now(),

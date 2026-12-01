@@ -7,7 +7,7 @@ class MatchmakingHubEngine {
     this.inQueue = false;
     this.queueTimer = null;
     this.queueSeconds = 0;
-    this.selectedGame = 'Counter-Strike 2';
+    this.selectedGame = 'WARDOGS';
     this.selectedMode = '5v5 Premier Scrim';
     this.selectedRegion = 'US East (12ms)';
     this.targetPlayers = 10;
@@ -285,7 +285,7 @@ class MatchmakingHubEngine {
   addCompletedMatch(game, mode, result, eloChange) {
     const newMatch = {
       id: `MM-${Math.floor(Math.random() * 9000 + 1000)}`,
-      game: game || 'Counter-Strike 2',
+      game: game || 'WARDOGS',
       mode: mode || '5v5 Premier',
       map: 'de_mirage',
       result: result || 'VICTORY 13 - 11',

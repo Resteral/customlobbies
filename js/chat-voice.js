@@ -31,8 +31,8 @@ class ChatVoiceManager {
     // Trivia State
     this.triviaQuestions = [
       { q: "What is the tickrate of CustomLobbies Premier scrim servers?", options: ["64-tick", "128-tick", "32-tick", "256-tick"], correct: 1 },
-      { q: "Which game features WARDOG 33v33v33 Tri-Faction conquest?", options: ["CS2", "Empulse / CustomLobbies Engine", "Valorant", "Slapshot"], correct: 1 },
-      { q: "In CS2, what is the default length of competitive regulation rounds?", options: ["MR12", "MR15", "MR30", "MR10"], correct: 0 },
+      { q: "How many players are required to start a WARDOGS Ranked match?", options: ["33", "66", "99", "128"], correct: 2 },
+      { q: "What team format is Zealot Hockey played in?", options: ["3v3", "5v5", "10v10", "33v33v33"], correct: 0 },
       { q: "Which rank tier grants the Electro Crest in CustomLobbies MMR?", options: ["Gold", "Platinum", "Diamond+", "Unranked"], correct: 2 }
     ];
     this.currentTriviaIdx = 0;
@@ -40,20 +40,9 @@ class ChatVoiceManager {
 
     const defaultGuilds = {
       'all': { name: 'CustomLobbies Hub (All Games)', icon: '🎮', game: 'All' },
-      'cs2': { name: 'Counter-Strike 2', icon: '🎯', game: 'Counter-Strike 2' },
-      'valorant': { name: 'Valorant', icon: '⚡', game: 'Valorant' },
       'wardogs': { name: 'WARDOGS (33v33v33)', icon: '🐕', game: 'WARDOGS' },
-      'marvel-rivals': { name: 'Marvel Rivals', icon: '💥', game: 'Marvel Rivals' },
-      'rocket-league': { name: 'Rocket League', icon: '🏎️', game: 'Rocket League' },
-      'deadlock': { name: 'Deadlock', icon: '🔮', game: 'Deadlock' },
-      'the-finals': { name: 'The Finals', icon: '🏆', game: 'The Finals' },
-      'slapshot': { name: 'Slapshot: Rebound', icon: '🏒', game: 'Slapshot: Rebound' },
-      'empulse': { name: 'Empulse', icon: '🚀', game: 'Empulse' },
-      'rematch': { name: 'REMATCH', icon: '⚽', game: 'REMATCH' },
-      'r6-siege': { name: 'Rainbow Six Siege', icon: '🛡️', game: 'Rainbow Six Siege' },
-      'dota2': { name: 'Dota 2', icon: '⚔️', game: 'Dota 2' },
-      'overwatch2': { name: 'Overwatch 2', icon: '🤖', game: 'Overwatch 2' },
-      'arkheron': { name: 'Arkheron', icon: '🏰', game: 'Arkheron' }
+      'rob-run': { name: 'Rob Run', icon: '🏃', game: 'Rob Run' },
+      'zealot-hockey': { name: 'Zealot Hockey', icon: '🏒', game: 'Zealot Hockey' }
     };
     
     this.guilds = { ...defaultGuilds };
@@ -109,96 +98,19 @@ class ChatVoiceManager {
         maxPerTeam: 33,
         map: 'Amber Strike Frontline'
       },
-      'cs2-scrims': {
-        game: 'Counter-Strike 2',
-        icon: '🎯',
-        topic: 'Counter-Strike 2 5v5 Premier Scrims, FaceIt Rules & Team Pools',
+      'rob-run': {
+        game: 'Rob Run',
+        icon: '🏃',
+        topic: 'Rob Run Competitive Lobbies, Heist Drafts & Tournaments',
         maxPerTeam: 5,
-        map: 'Mirage'
+        map: 'Downtown Vault'
       },
-      'valorant': {
-        game: 'Valorant',
-        icon: '⚡',
-        topic: 'Valorant 5v5 Competitive, Radiant LFG & Agent Veto Drafts',
-        maxPerTeam: 5,
-        map: 'Ascent'
-      },
-      'marvel-rivals': {
-        game: 'Marvel Rivals',
-        icon: '💥',
-        topic: 'Marvel Rivals 6v6 Vanguard & Duelist Team Pools & Scrims',
-        maxPerTeam: 6,
-        map: 'Tokyo 2099'
-      },
-      'rocket-league': {
-        game: 'Rocket League',
-        icon: '🏎️',
-        topic: 'Rocket League 3v3 High-Octane Aerials & Ranked Scrims',
-        maxPerTeam: 3,
-        map: 'Champions Field'
-      },
-      'deadlock': {
-        game: 'Deadlock',
-        icon: '🔮',
-        topic: 'Deadlock 6v6 Lane Coordination, Hero Picks & Team Scrims',
-        maxPerTeam: 6,
-        map: 'Midtown Lanes'
-      },
-      'the-finals': {
-        game: 'The Finals',
-        icon: '🏆',
-        topic: 'The Finals 3v3 Cashout Arena & Destruction Scrims',
-        maxPerTeam: 3,
-        map: 'Monaco'
-      },
-      'slapshot': {
-        game: 'Slapshot: Rebound',
+      'zealot-hockey': {
+        game: 'Zealot Hockey',
         icon: '🏒',
-        topic: 'Slapshot: Rebound 3v3 Ranked Puck Matches & Custom Rinks',
+        topic: 'Zealot Hockey 3v3 Ranked Matches & Custom Ice Rinks',
         maxPerTeam: 3,
-        map: 'Puck Arena Stadium'
-      },
-      'empulse': {
-        game: 'Empulse',
-        icon: '🚀',
-        topic: 'Empulse 5v5 Fast-Paced Arena Scrims & Match Lobbies',
-        maxPerTeam: 5,
-        map: 'Neo District'
-      },
-      'rematch': {
-        game: 'REMATCH',
-        icon: '⚽',
-        topic: 'REMATCH 5v5 Street Ball, Striker Pools & Scrims',
-        maxPerTeam: 5,
-        map: 'San Siro Arena'
-      },
-      'r6-siege': {
-        game: 'Rainbow Six Siege',
-        icon: '🛡️',
-        topic: 'Rainbow Six Siege 5v5 Tactical Bomb Defusal & Scrims',
-        maxPerTeam: 5,
-        map: 'Clubhouse'
-      },
-      'dota2': {
-        game: 'Dota 2',
-        icon: '⚔️',
-        topic: 'Dota 2 5v5 Ranked Captains Mode & Scrim Matchmaking',
-        maxPerTeam: 5,
-        map: 'The Ancient Battlefield'
-      },
-      'overwatch2': {
-        game: 'Overwatch 2',
-        icon: '🤖',
-        topic: 'Overwatch 2 5v5 Competitive Role Queue & Team Scrims',
-        maxPerTeam: 5,
-        map: "King's Row"
-      },
-      'arkheron': {
-        game: 'Arkheron',
-        icon: '🏰',
-        topic: 'Arkheron 5v5 Dark Fantasy Conquest & Match Pools',
-        maxPerTeam: 5,
-        map: 'Eldritch Ruins'
+        map: 'Zealot Ice Arena'
       }
     };
 
@@ -254,87 +166,30 @@ class ChatVoiceManager {
       ],
       // --- DEDICATED GAME CHANNELS ---
       'wardogs': [
-        { id: 101, author: 'CommanderVance', text: '🔥 WARDOG 33v33v33 Tri-Faction squad recruiting! Alpha, Bravo, Charlie battalions forming for Amber Strike Frontline!', time: '11:40 AM', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80' },
-        { id: 102, author: 'IronClad_77', text: 'Signing in with Battalion Alpha. 33 frontliners ready to breach sector 4 🐕', time: '11:55 AM', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&auto=format&fit=crop&q=80', sticker: { emoji: '🔥', name: 'Fire Play' } },
-        { id: 103, author: 'CustomLobbiesBot', text: '🐕 WARDOGS 33v33v33 Tri-Faction lobby match engine ready (99 players max). Click <b>"Join Pool (-j)"</b> above to queue into the frontline battalion pool!', time: '12:00 PM', avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&auto=format&fit=crop&q=80' }
+        { id: 101, author: 'CommanderVance', text: '🔥 WARDOGS Ranked (99 Players) queue is filling up! Alpha, Bravo, Charlie battalions forming for Amber Strike Frontline!', time: '11:40 AM', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80' },
+        { id: 102, author: 'IronClad_77', text: 'Signing in with Battalion Alpha. Ready to breach Sector 4 🐕', time: '11:55 AM', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&auto=format&fit=crop&q=80', sticker: { emoji: '🔥', name: 'Fire Play' } },
+        { id: 103, author: 'CustomLobbiesBot', text: '🐕 WARDOGS 33v33v33 Tri-Faction lobby match engine ready (99 players required to start). Click <b>"Join Pool (-j)"</b> above to queue!', time: '12:00 PM', avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&auto=format&fit=crop&q=80' }
       ],
-      'cs2-scrims': [
-        { id: 104, author: 'S1mple_Fragger', text: 'Looking for 5v5 Premier scrim on Mirage or Inferno. 2800+ MMR, join pool!', time: '11:50 AM', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80' },
-        { id: 105, author: 'Device_CS', text: 'Ready to AWP. Join Team Bravo! 🎯', time: '12:01 PM', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80' },
-        { id: 106, author: 'CustomLobbiesBot', text: '🎯 Dedicated 128-tick CS2 scrim server is primed. Use <b>-j 1</b> or <b>-j 2</b> to pick a side!', time: '12:05 PM', avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&auto=format&fit=crop&q=80' }
+      'rob-run': [
+        { id: 104, author: 'VaultRunner', text: '🏃 Rob Run 5v5 competitive lobby open! Downtown Vault heist draft starting soon.', time: '11:50 AM', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80' },
+        { id: 105, author: 'DashKing', text: 'Locked in for Neon Subway run! Type -j to join the pool!', time: '12:01 PM', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80' }
       ],
-      'valorant': [
-        { id: 107, author: 'TenZ_Duelist', text: 'Need a Controller and Initiator for Ascent 5v5 scrim. Let\'s run it!', time: '11:48 AM', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=80&auto=format&fit=crop&q=80', sticker: { emoji: '⚡', name: 'Electro GG' } },
-        { id: 108, author: 'Valkyrie_CS', text: 'Omen main locked in. Ready to queue!', time: '12:03 PM', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80' },
-        { id: 109, author: 'CustomLobbiesBot', text: '⚡ Valorant 1-2-2-1 Snake Draft available. Click <b>"Snake Draft"</b> above to draft your roster!', time: '12:10 PM', avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'marvel-rivals': [
-        { id: 110, author: 'CyberBoss', text: '6v6 Marvel Rivals lobby forming! Need Vanguard tank & support!', time: '11:35 AM', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80', sticker: { emoji: '👾', name: 'Cyber Boss' } },
-        { id: 111, author: 'StormCaller', text: 'Magneto / Doctor Strange ready to tank. Let\'s go!', time: '11:58 AM', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'rocket-league': [
-        { id: 112, author: 'AerialGod', text: '3v3 Champions Field lobby open! High speed aerials only 🏎️', time: '11:42 AM', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&auto=format&fit=crop&q=80', sticker: { emoji: '🚀', name: 'To The Moon' } },
-        { id: 113, author: 'BoostMonster', text: 'Need 1 solid third man for ranked scrims. Fast rotations!', time: '12:02 PM', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'deadlock': [
-        { id: 114, author: 'SevenMain', text: '6v6 Deadlock mid-lane draft starting. Type -j to join! 🔮', time: '11:30 AM', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&auto=format&fit=crop&q=80' },
-        { id: 115, author: 'WraithCarry', text: 'Soul farm speedrun ready. Joining lane 2.', time: '11:52 AM', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'the-finals': [
-        { id: 116, author: 'CashoutKing', text: '3v3 The Finals destruction lobby ready! Running Heavy sledge + Medium heal 🏆', time: '11:25 AM', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80' },
-        { id: 117, author: 'LightSniper', text: 'Seoul arena selected. Let\'s get the vault!', time: '11:49 AM', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'slapshot': [
-        { id: 118, author: 'PuckMaster', text: '3v3 Slapshot: Rebound open for scrimmage. Pass-first mentality! 🏒', time: '11:15 AM', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80' },
-        { id: 119, author: 'SlapShotGoalie', text: 'In net and warmed up. Join rink!', time: '11:38 AM', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'empulse': [
-        { id: 120, author: 'NeonDrifter', text: '5v5 Empulse speed arena scrimmage open. High mobility required! 🚀', time: '11:20 AM', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'rematch': [
-        { id: 121, author: 'StrikerPro', text: '5v5 REMATCH street ball tournament qualifier forming! ⚽', time: '11:10 AM', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'r6-siege': [
-        { id: 122, author: 'MiraAnchor', text: '5v5 Clubhouse bomb defense scrim. Need thermite & thatcher on attack! 🛡️', time: '11:32 AM', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'dota2': [
-        { id: 123, author: 'MidOrFeed', text: '5v5 Captains Mode scrim, Ancient 5 / Divine lobby. Drafting now! ⚔️', time: '11:05 AM', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'overwatch2': [
-        { id: 124, author: 'MainTankSigma', text: '5v5 King\'s Row competitive scrim. Looking for hitscan DPS and flex support! 🤖', time: '11:28 AM', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80' }
-      ],
-      'arkheron': [
-        { id: 125, author: 'VoidKnight', text: '5v5 Eldritch Ruins dark fantasy conquest match recruiting! 🏰', time: '11:18 AM', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80' }
+      'zealot-hockey': [
+        { id: 106, author: 'PuckZealot', text: '🏒 3v3 Zealot Hockey scrim open on Zealot Ice Arena. Pass-first mentality!', time: '11:15 AM', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80' },
+        { id: 107, author: 'GlacierGoalie', text: 'In net and warmed up. Join the rink!', time: '11:38 AM', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80' }
       ]
     };
 
     this.onlineUsers = [
-      { name: 'S1mple_Fragger', mmr: 2850, teamTag: 'NAVI', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80', game: 'Counter-Strike 2' },
-      { name: 'ZywOo_Master', mmr: 2810, teamTag: 'VIT', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&auto=format&fit=crop&q=80', game: 'Counter-Strike 2' },
-      { name: 'ApexGod99', mmr: 2450, teamTag: 'APEX', avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&auto=format&fit=crop&q=80', game: 'Valorant' },
-      { name: 'Valkyrie_CS', mmr: 2380, teamTag: 'VALK', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&auto=format&fit=crop&q=80', game: 'Counter-Strike 2' },
-      { name: 'Marshal_Vanguard', mmr: 2320, teamTag: 'VANG', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80', game: 'WARDOGS' },
-      { name: 'TenZ_Duelist', mmr: 2720, teamTag: 'SEN', avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=80&auto=format&fit=crop&q=80', game: 'Valorant' },
-      { name: 'NiKo_Rifler', mmr: 2690, teamTag: 'FALC', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80', game: 'Counter-Strike 2' },
-      { name: 'Shroud_Echo', mmr: 2540, teamTag: 'OG', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&auto=format&fit=crop&q=80', game: 'Deadlock' },
-      { name: 'Faker_Mid', mmr: 2900, teamTag: 'T1', avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=80&auto=format&fit=crop&q=80', game: 'Dota 2' },
-      { name: 'Device_CS', mmr: 2480, teamTag: 'ASTR', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80', game: 'Counter-Strike 2' },
+      { name: 'Marshal_Vanguard', mmr: 2680, teamTag: 'VANG', avatar: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=80&auto=format&fit=crop&q=80', game: 'WARDOGS' },
+      { name: 'VaultRunner', mmr: 2620, teamTag: 'VLT', avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=80&auto=format&fit=crop&q=80', game: 'Rob Run' },
+      { name: 'PuckZealot', mmr: 2580, teamTag: 'ZIK', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80', game: 'Zealot Hockey' },
       { name: 'IronClad_Gunner', mmr: 2590, teamTag: 'WD', avatar: '🤖', game: 'WARDOGS' },
+      { name: 'DashKing', mmr: 2510, teamTag: 'RUN', avatar: '🏃', game: 'Rob Run' },
+      { name: 'GlacierGoalie', mmr: 2460, teamTag: 'ICE', avatar: '🏒', game: 'Zealot Hockey' },
       { name: 'Ghost_Scout', mmr: 2540, teamTag: 'WD', avatar: '👻', game: 'WARDOGS' },
-      { name: 'Apex_Striker', mmr: 2450, teamTag: 'MR', avatar: '💥', game: 'Marvel Rivals' },
-      { name: 'PuckMaster99', mmr: 2360, teamTag: 'SLAP', avatar: '🏒', game: 'Slapshot: Rebound' },
-      { name: 'Rematch_God', mmr: 2620, teamTag: 'RM', avatar: '⚽', game: 'REMATCH' },
-      { name: 'Empulse_Overlord', mmr: 2580, teamTag: 'EMP', avatar: '⚡', game: 'Empulse' },
-      { name: 'Seven_Main', mmr: 2490, teamTag: 'DL', avatar: '💀', game: 'Deadlock' },
-      { name: 'HeavySledge', mmr: 2340, teamTag: 'FIN', avatar: '🔨', game: 'The Finals' },
-      { name: 'AerialKing_RL', mmr: 2610, teamTag: 'RL', avatar: '🚗', game: 'Rocket League' },
-      { name: 'CyberSamurai', mmr: 2420, teamTag: 'CYBER', avatar: '⚔️', game: 'Counter-Strike 2' },
-      { name: 'NeonViper', mmr: 2510, teamTag: 'VIPER', avatar: '🐍', game: 'Valorant' },
-      { name: 'ChronoTrigger', mmr: 2390, teamTag: 'TIME', avatar: '⏱️', game: 'Empulse' },
-      { name: 'PixelWarrior', mmr: 2270, teamTag: 'PIXEL', avatar: '🕹️', game: 'Arkheron' },
-      { name: 'QuantumRebel', mmr: 2440, teamTag: 'QUANT', avatar: '🌌', game: 'REMATCH' },
-      { name: 'FrostBite', mmr: 2330, teamTag: 'ICE', avatar: '❄️', game: 'Overwatch 2' },
-      { name: 'ShadowSniper', mmr: 2520, teamTag: 'SHAD', avatar: '🎯', game: 'Counter-Strike 2' }
+      { name: 'HeistMaster', mmr: 2440, teamTag: 'SUB', avatar: '💰', game: 'Rob Run' },
+      { name: 'Ice_Baron', mmr: 2390, teamTag: 'ICE', avatar: '❄️', game: 'Zealot Hockey' }
     ];
   }
 
@@ -1158,13 +1013,9 @@ class ChatVoiceManager {
         const btnJoin = document.getElementById('btnLobbyBarJoinQueue');
 
         const gameIcon = customLobby.game === 'WARDOGS' ? '🐕' :
-                         customLobby.game === 'Counter-Strike 2' ? '🎯' :
-                         customLobby.game === 'Valorant' ? '⚡' :
-                         customLobby.game === 'Marvel Rivals' ? '💥' :
-                         customLobby.game === 'Rocket League' ? '🏎️' :
-                         customLobby.game === 'Slapshot: Rebound' ? '🏒' :
-                         customLobby.game === 'The Finals' ? '🏆' :
-                         customLobby.game === 'Deadlock' ? '🔮' : '🎮';
+                         customLobby.game === 'WARDOGS' ? '🐕' :
+          customLobby.game === 'Rob Run' ? '🏃' :
+          customLobby.game === 'Zealot Hockey' ? '🏒' : '🎮';
 
         if (cIcon) cIcon.textContent = gameIcon;
         if (cTitle) cTitle.textContent = customLobby.title;
@@ -1558,7 +1409,7 @@ class ChatVoiceManager {
 
   hostLobbyForCurrentGame() {
     const gInfo = this.channelGameMap ? this.channelGameMap[this.currentTextChannel] : null;
-    const gameName = gInfo ? gInfo.game : 'Counter-Strike 2';
+    const gameName = gInfo ? gInfo.game : 'WARDOGS';
     const isWardogs = this.currentTextChannel === 'wardogs' || gameName === 'WARDOGS';
     const maxPlayers = isWardogs ? 99 : (gInfo ? gInfo.maxPerTeam * 2 : 10);
     
@@ -1591,7 +1442,7 @@ class ChatVoiceManager {
 
   launchDraftForCurrentGame() {
     const gInfo = this.channelGameMap ? this.channelGameMap[this.currentTextChannel] : null;
-    const gameName = gInfo ? gInfo.game : 'Counter-Strike 2';
+    const gameName = gInfo ? gInfo.game : 'WARDOGS';
     if (window.eloDraftEngine) {
       window.eloDraftEngine.startSnakeDraft(gameName);
     }
@@ -1617,7 +1468,7 @@ class ChatVoiceManager {
           tag: '[VANGUARD]',
           channelName: 'team-vanguard',
           voiceRoom: 'voice-team-vanguard',
-          game: 'Counter-Strike 2',
+          game: 'WARDOGS',
           emblem: '🛡️',
           captain: 'Sean',
           membersCount: 5,
@@ -1638,7 +1489,7 @@ class ChatVoiceManager {
           tag: '[PHANTOM]',
           channelName: 'team-phantom',
           voiceRoom: 'voice-team-phantom',
-          game: 'Valorant',
+          game: 'Rob Run',
           emblem: '🐉',
           captain: 'Valkyrie_Merc',
           membersCount: 5,
@@ -1691,7 +1542,7 @@ class ChatVoiceManager {
           tag: '[PHANTOM]',
           channelName: 'team-phantom',
           voiceRoom: 'voice-team-phantom',
-          game: 'Valorant',
+          game: 'Rob Run',
           emblem: '🐉',
           captain: 'Valkyrie_Merc',
           membersCount: 5,
@@ -1724,7 +1575,7 @@ class ChatVoiceManager {
         {
           id: 202,
           author: 'Sean',
-          text: 'Roster check! Scrim dispatch starts tonight at 8 PM EST on Counter-Strike 2 Mirage.',
+          text: 'Roster check! Scrim dispatch starts tonight at 8 PM EST on WARDOGS Mirage.',
           time: '12:05 PM',
           avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&auto=format&fit=crop&q=80',
           sticker: { emoji: '🛡️', name: 'Anti-Cheat' }
@@ -1843,7 +1694,7 @@ class ChatVoiceManager {
             name: 'Vanguard Cyber Squad',
             tag: '[VANGUARD]',
             emblem: '🛡️',
-            game: 'Counter-Strike 2',
+            game: 'WARDOGS',
             focus: 'Competitive Scrims'
           }
         ];
@@ -1927,7 +1778,7 @@ class ChatVoiceManager {
 
     let teamName = '';
     let teamTag = '';
-    let teamGame = gameSelect ? gameSelect.value : 'Counter-Strike 2';
+    let teamGame = gameSelect ? gameSelect.value : 'WARDOGS';
     let teamEmblem = emblemSelect ? emblemSelect.value : '🛡️';
     let motto = mottoInput ? mottoInput.value.trim() : '';
     let teamId = selectedId;
@@ -1987,7 +1838,7 @@ class ChatVoiceManager {
       if (existing) {
         teamName = existing.name;
         teamTag = existing.tag || `[${existing.name.substring(0, 4).toUpperCase()}]`;
-        teamGame = teamGame || existing.game || 'Counter-Strike 2';
+        teamGame = teamGame || existing.game || 'WARDOGS';
         teamEmblem = teamEmblem || existing.emblem || '🛡️';
         if (!motto && existing.focus) motto = existing.focus;
         if (existing.members && existing.members.length > 0) members = existing.members;
@@ -2059,7 +1910,7 @@ class ChatVoiceManager {
   hostLobbyForCurrentTeam() {
     const team = this.teamChannels ? this.teamChannels.find(t => t.channelName === this.currentTextChannel || t.id === this.currentTextChannel) : null;
     const teamName = team ? team.name : 'Squad';
-    const game = team ? team.game : 'Counter-Strike 2';
+    const game = team ? team.game : 'WARDOGS';
     const tag = team && team.tag ? team.tag : '[TEAM]';
 
     const modal = document.getElementById('createLobbyModal');
@@ -2087,7 +1938,7 @@ class ChatVoiceManager {
   challengeScrimForCurrentTeam() {
     const team = this.teamChannels ? this.teamChannels.find(t => t.channelName === this.currentTextChannel || t.id === this.currentTextChannel) : null;
     const teamName = team ? team.name : 'Squad';
-    const game = team ? team.game : 'Counter-Strike 2';
+    const game = team ? team.game : 'WARDOGS';
 
     const teamsTabBtn = document.querySelector('.nav-btn[data-tab="teams-view"]');
     if (teamsTabBtn) {
@@ -2102,7 +1953,7 @@ class ChatVoiceManager {
 
   draftForCurrentTeam() {
     const team = this.teamChannels ? this.teamChannels.find(t => t.channelName === this.currentTextChannel || t.id === this.currentTextChannel) : null;
-    const game = team ? team.game : 'Counter-Strike 2';
+    const game = team ? team.game : 'WARDOGS';
     const teamName = team ? team.name : 'Squad';
 
     if (window.eloDraftEngine) {
@@ -2463,7 +2314,7 @@ class ChatVoiceManager {
           voiceRoom: 'voice-lobby-cs2-alltalk',
           voiceRoomTeam1: 'voice-lobby-cs2-alpha',
           voiceRoomTeam2: 'voice-lobby-cs2-bravo',
-          game: 'Counter-Strike 2',
+          game: 'WARDOGS',
           map: 'Mirage',
           serverIp: '192.168.1.85:27015',
           host: 'ApexGod99',
@@ -2692,7 +2543,7 @@ class ChatVoiceManager {
     const voiceModeInput = document.getElementById('privateLobbyVoiceModeInput');
 
     const title = titleInput && titleInput.value.trim() ? titleInput.value.trim() : 'Private Scrim Lobby';
-    const game = gameInput ? gameInput.value : 'Counter-Strike 2';
+    const game = gameInput ? gameInput.value : 'WARDOGS';
     const map = mapInput && mapInput.value.trim() ? mapInput.value.trim() : 'Mirage';
     const code = codeInput && codeInput.value.trim() ? codeInput.value.trim().toUpperCase() : ('CL-' + Math.floor(1000 + Math.random() * 9000));
     const max = maxInput ? parseInt(maxInput.value) : 10;
@@ -2773,7 +2624,7 @@ class ChatVoiceManager {
   createPrivateLobbyChannelFromLobby(lobbyData) {
     if (!lobbyData) return;
     const title = lobbyData.title || 'Custom Scrim';
-    const game = lobbyData.game || 'Counter-Strike 2';
+    const game = lobbyData.game || 'WARDOGS';
     const code = 'CL-' + Math.floor(1000 + Math.random() * 9000);
     const cleanCode = code.toLowerCase().replace(/[^a-z0-9]/g, '');
     const slug = `lobby-${cleanCode}`;
@@ -2835,13 +2686,9 @@ class ChatVoiceManager {
           const isActive = this.currentTextChannel === slug ? 'active' : '';
           const spotsLeft = (l.max || 10) - (l.players || 0);
           const icon = l.game === 'WARDOGS' ? '🐕' :
-                       l.game === 'Counter-Strike 2' ? '🎯' :
-                       l.game === 'Valorant' ? '⚡' :
-                       l.game === 'Marvel Rivals' ? '💥' :
-                       l.game === 'Rocket League' ? '🏎️' :
-                       l.game === 'Slapshot: Rebound' ? '🏒' :
-                       l.game === 'The Finals' ? '🏆' :
-                       l.game === 'Deadlock' ? '🔮' : '🎮';
+                       l.game === 'WARDOGS' ? '🐕' :
+          l.game === 'Rob Run' ? '🏃' :
+          l.game === 'Zealot Hockey' ? '🏒' : '🎮';
           
           const fillBadgeColor = spotsLeft <= 0 ? 'var(--accent-red)' : (spotsLeft <= 2 ? 'var(--accent-green)' : 'var(--accent-cyan)');
           
@@ -2870,7 +2717,7 @@ class ChatVoiceManager {
         voiceContainer.innerHTML = lobbies.map(l => {
           const vroom = `voice-lobby-${l.id}`;
           const isVActive = this.currentVoiceRoom === vroom ? 'active' : '';
-          const icon = l.game === 'WARDOGS' ? '🐕' : (l.game === 'Counter-Strike 2' ? '🎯' : '🔊');
+          const icon = l.game === 'WARDOGS' ? '🐕' : (l.game === 'Rob Run' ? '🏃' : (l.game === 'Zealot Hockey' ? '🏒' : '🎮'));
           return `
             <div class="channel-item ${isVActive}" data-voice="${vroom}" style="margin-top: 0.25rem; border-left: 2px solid var(--accent-cyan); padding: 0.3rem 0.6rem;" title="Voice Room for ${l.title}">
               <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
@@ -3031,7 +2878,7 @@ class ChatVoiceManager {
   connectPrivateLobbyServer() {
     const lobby = this.privateLobbies ? this.privateLobbies.find(l => l.channelName === this.currentTextChannel || l.id === this.currentTextChannel) : null;
     const srv = lobby && lobby.serverIp ? lobby.serverIp : '192.168.1.85:27015';
-    const game = lobby ? lobby.game : 'Counter-Strike 2';
+    const game = lobby ? lobby.game : 'WARDOGS';
     const title = lobby ? lobby.title : 'Private Scrim Lobby';
     const map = lobby ? lobby.map : 'Competitive';
     const pass = lobby && lobby.passcode ? lobby.passcode : '';
@@ -3057,7 +2904,7 @@ class ChatVoiceManager {
 
   draftForPrivateLobby() {
     const lobby = this.privateLobbies ? this.privateLobbies.find(l => l.channelName === this.currentTextChannel || l.id === this.currentTextChannel) : null;
-    const game = lobby ? lobby.game : 'Counter-Strike 2';
+    const game = lobby ? lobby.game : 'WARDOGS';
     const title = lobby ? lobby.title : 'Private Scrim';
 
     if (window.widgetBuilderEngine) {
@@ -3206,7 +3053,7 @@ class ChatVoiceManager {
         window.app.lobbies.unshift({
           id: Date.now(),
           title,
-          game: 'Counter-Strike 2',
+          game: 'WARDOGS',
           host: 'You (Host)',
           players: 1,
           max: 10,
@@ -3934,10 +3781,10 @@ class ChatVoiceManager {
     }
 
     if (window.app && typeof window.app.triggerLobbySnakeDraft === 'function') {
-      window.app.triggerLobbySnakeDraft(`${roomTitle} Scrim`, 'Counter-Strike 2');
+      window.app.triggerLobbySnakeDraft(`${roomTitle} Scrim`, 'WARDOGS');
       this.notifyToast(`🎮 1-2-2-1 Snake Draft launched with all ${roomTitle} voice participants!`, 'success');
     } else if (window.app && typeof window.app.launchFaceitMatchRoom === 'function') {
-      window.app.launchFaceitMatchRoom(`${roomTitle} Scrim`, 'Counter-Strike 2');
+      window.app.launchFaceitMatchRoom(`${roomTitle} Scrim`, 'WARDOGS');
     }
 
     this.postBotNotice(`🚀 <b>Voice Room Scrim Started:</b> Host launched a competitive match room for <b>${roomTitle}</b>! Connecting dedicated 128-tick server...`);

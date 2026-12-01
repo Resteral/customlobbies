@@ -1,5 +1,5 @@
-/* CustomLobbies.com - PWA Service Worker Engine v4 */
-const CACHE_NAME = 'customlobbies-v4';
+/* CustomLobbies.com - PWA Service Worker Engine v5 */
+const CACHE_NAME = 'customlobbies-v5';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',

@@ -65,7 +65,7 @@ class IntegrationsHubEngine {
     }
 
     if (btnTestAnnounce) {
-      btnTestAnnounce.addEventListener('click', () => this.sendDiscordAnnouncement('🔴 GOING LIVE! Playing Valorant 5v5 Scrims on CustomLobbies.com & Twitch!'));
+      btnTestAnnounce.addEventListener('click', () => this.sendDiscordAnnouncement('🔴 GOING LIVE! Playing Rob Run 5v5 Scrims on CustomLobbies.com & Twitch!'));
     }
   }
 
@@ -164,7 +164,7 @@ class IntegrationsHubEngine {
           description: messageText,
           color: 62207, // Cyan hex
           fields: [
-            { name: "Game", value: "Valorant 5v5 Custom Scrims", inline: true },
+            { name: "Game", value: "WARDOGS Ranked (33v33v33)", inline: true },
             { name: "Current ELO", value: (window.app && window.app.user && window.app.user.elo) ? `${window.app.user.elo} MMR` : "1,500 MMR", inline: true }
           ],
           footer: { text: "CustomLobbies.com x Twitch x Streamlabs x Discord" }
